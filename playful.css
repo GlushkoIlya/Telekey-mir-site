@@ -148,3 +148,39 @@ p,li,.prose,.fine-print,.note-box,.faq-list details p,.offer-meta,.offer-price s
 .offer-photo-strip img{height:auto;max-height:340px;min-height:220px;object-fit:contain;background:#fff;padding:5px;transform:none!important}
 @media(max-width:650px){.offer-photo-strip{grid-template-columns:1fr 1fr}.offer-photo-strip img{min-height:150px;max-height:260px}.offer-photo-strip img:last-child{grid-column:1/-1}}
 @media(max-width:520px){body{font-size:16px}.announcement{font-size:13px}.main-nav>a:not(.nav-cta){font-size:16px}.fine-print,.breadcrumbs,.offer-meta,.photo-label{font-size:15px}}
+
+
+/* Читаемость: больше не оставляем мелкие подписи и второстепенный текст */
+:root{--display:"Montserrat Alternates","Manrope",sans-serif}
+body{font-size:17px;line-height:1.78}
+p,li,.prose,.about-text p,.life-copy>p,.team-copy p,.parents-intro>p,
+.offer-copy p,.offer-copy li,.soft-card p,.team-story p,.guide-card p,
+.check-grid li,.doc-list li,.parent-detail>p,.note-box,.faq-list details p,
+.contact-social p,.place-photo-note p,.adventure-card p,.section-heading>p,
+.fine-print,.schedule-note,.hero-note,.about-aside{font-size:16px!important;line-height:1.75}
+small,.fine-print,.schedule-note,.offer-meta,.offer-price small,.offer-price span,
+.breadcrumbs,.art-caption,.photo-label,.photo-story-tag,.team-caption,
+.parent-links small,.contact-card small,.section-kicker,.eyebrow,
+.shift-date,.shift-meta,.day-list span,.day-list strong,.announcement,
+.site-footer,.back-top{font-size:14px!important;line-height:1.55}
+.main-nav>a:not(.nav-cta){font-size:15px!important}
+.nav-cta,.button,.text-link{font-size:15px!important}
+.value-card p,.shift-card p{font-size:16px!important;line-height:1.7}
+.offer-copy h2{font-size:clamp(30px,3.8vw,46px)}
+.offer-price{font-size:26px}
+.offer-price small,.offer-price span{font-size:15px!important}
+.photo-story-head p{font-size:17px!important}
+.photo-story-tag{font-size:14px!important}
+.offer-photo-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:42px auto 28px;max-width:1160px}
+.offer-photo-strip img{width:100%;height:300px;min-height:0;max-height:300px;object-fit:contain!important;background:#fff;border:8px solid #fff;border-radius:28px;box-shadow:0 10px 0 rgba(48,32,79,.08);padding:0}
+@media(max-width:850px){.offer-photo-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.offer-photo-strip img{height:250px;max-height:250px}}
+@media(max-width:560px){
+ body{font-size:16px}
+ p,li,.prose,.about-text p,.life-copy>p,.team-copy p,.parents-intro>p,.offer-copy p,.offer-copy li,.soft-card p,.team-story p,.guide-card p,.check-grid li,.doc-list li,.parent-detail>p,.note-box,.faq-list details p,.contact-social p,.place-photo-note p,.adventure-card p,.section-heading>p,.fine-print,.schedule-note,.hero-note,.about-aside{font-size:16px!important}
+ .offer-photo-strip{grid-template-columns:1fr 1fr;gap:12px}
+ .offer-photo-strip img{height:190px;max-height:190px;border-width:5px}
+ .offer-photo-strip img:last-child{grid-column:1/-1}
+ .site-footer{font-size:14px!important}
+ .section-kicker,.eyebrow,.offer-meta,.breadcrumbs,.art-caption,.photo-label{font-size:13px!important}
+ .main-nav>a:not(.nav-cta){font-size:16px!important}
+}
