@@ -71,3 +71,64 @@ body{background-color:var(--playful-cream);background-image:radial-gradient(rgba
 .place-photo-note p{line-height:1.7;color:#5e536c}
 .gallery-mosaic img:nth-child(5){transform:rotate(-1deg);height:230px}
 @media(max-width:650px){.team-photo-wall,.offer-photo-strip,.place-photo-note{grid-template-columns:1fr}.team-photo-wall img,.offer-photo-strip img{height:220px}.place-photo-note{padding:14px;gap:18px}.place-photo-note img{height:230px}.gallery-mosaic img:nth-child(5){grid-column:span 2;height:180px}}
+
+
+/* Читаемая типографика и аккуратная подача фотографий */
+html{font-size:16px}
+body{font-size:16px;line-height:1.7}
+.announcement{font-size:13px}
+.main-nav>a:not(.nav-cta){font-size:14px}
+.nav-cta,.button{font-size:14px}
+.eyebrow,.section-kicker,.inner-hero .eyebrow{font-size:12px;letter-spacing:.12em}
+.breadcrumbs{font-size:12px}
+.hero-lead,.inner-hero-copy>p{font-size:17px;line-height:1.75}
+.hero-note{font-size:13px}
+.text-link{font-size:14px}
+.photo-label{font-size:11px}
+.floating-sticker small{font-size:10px}
+.ticker span{font-size:14px}
+.about-aside{font-size:15px}
+.about-text p,.places-copy p,.prose,.inner-section .prose{font-size:16px;line-height:1.8}
+.about-text .large-copy,.places-copy .large-copy,.lead-copy,.prose .lead-copy{font-size:19px;line-height:1.75}
+.value-card p,.shift-card p,.offer-copy p,.offer-copy li,.soft-card p,.team-story p,.guide-card p,.check-grid li,.doc-list li,.parent-detail>p,.note-box,.faq-list details p,.contact-social p{font-size:15px;line-height:1.75}
+.value-card h3,.soft-card h3,.guide-card h3{font-size:20px}
+.shift-card h3{font-size:27px}
+.shift-card-top,.shift-date,.offer-meta,.story-number,.guide-card>span,.contact-card small{font-size:12px}
+.section-heading>p,.team-copy p,.life-copy>p,.parents-intro>p{font-size:16px;line-height:1.8}
+.day-list span,.day-list strong{font-size:14px}
+.schedule-note,.fine-print{font-size:13px;line-height:1.7}
+.parent-links strong{font-size:15px}
+.parent-links small{font-size:13px}
+.faq-list summary{font-size:17px}
+.contact-card strong{font-size:19px}
+.breadcrumbs{letter-spacing:.04em}
+.art-caption{font-size:10px}
+.photo-story-head p,.place-photo-note p,.adventure-card p{font-size:16px;line-height:1.7}
+.adventure-card h3{font-size:19px}
+.photo-story-tag{font-size:12px}
+
+/* Фото показываем целиком: без наклонов, случайного кадрирования и обрезанных краёв */
+.hero-photo-wrap,.photo-band,.place-feature,.places-photo,.photo-story-grid img,.gallery-mosaic img,.team-photo-row img,.team-photo-wall img,.offer-photo-strip img,.place-photo-note img{
+  transform:none!important;
+}
+.hero-photo{height:auto!important;max-height:520px;object-fit:contain!important}
+.photo-band,.place-feature{height:auto!important;min-height:0;background:#eee5f7}
+.photo-band img,.place-feature img{display:block;width:100%;height:auto!important;max-height:520px;object-fit:contain!important}
+.places-photo{height:auto!important;min-height:0;background:#eee5f7}
+.places-photo img{position:static;width:100%;height:auto!important;max-height:480px;object-fit:contain!important}
+.photo-story-grid{align-items:stretch}
+.photo-story-grid img,.gallery-mosaic img,.team-photo-row img,.team-photo-wall img,.offer-photo-strip img,.place-photo-note img{
+  display:block;width:100%;height:auto!important;max-height:420px;min-height:0;object-fit:contain!important;background:#eee5f7;
+}
+.gallery-mosaic{align-items:start;grid-auto-rows:auto}
+.gallery-mosaic img:first-child,.gallery-mosaic img:nth-child(n){height:auto!important;max-height:420px}
+.photo-story-grid img:nth-child(n),.gallery-mosaic img:nth-child(n),.team-photo-row img:nth-child(n),.team-photo-wall img:nth-child(n),.offer-photo-strip img:nth-child(n){transform:none!important}
+.life-image{min-height:0;background:#30204f}
+.life-image img{position:relative;width:100%;height:auto;max-height:620px;object-fit:contain!important}
+@media(max-width:760px){
+  .main-nav>a:not(.nav-cta){font-size:16px}
+  .hero-lead,.inner-hero-copy>p{font-size:16px}
+  .section-kicker,.eyebrow{font-size:12px}
+  .photo-story-grid img,.gallery-mosaic img,.team-photo-row img,.team-photo-wall img,.offer-photo-strip img{max-height:340px}
+  .places-photo img,.photo-band img,.place-feature img{max-height:420px}
+}
