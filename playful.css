@@ -225,3 +225,8 @@ small,.fine-print,.schedule-note,.offer-meta,.offer-price small,.offer-price spa
  .gallery-mosaic{grid-template-columns:1fr}
  .gallery-mosaic img,.gallery-mosaic img:first-child,.gallery-mosaic img:nth-child(n){grid-column:1;height:auto!important;aspect-ratio:4/3}
 }
+
+
+/* Нечётные фотосетки: последний кадр не остаётся одиноким в половине строки */
+.photo-story-grid img:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,560px);justify-self:center}
+@media(max-width:420px){.photo-story-grid img:last-child:nth-child(odd){grid-column:1;width:100%}}
