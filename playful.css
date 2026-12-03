@@ -59,3 +59,15 @@ body{background-color:var(--playful-cream);background-image:radial-gradient(rgba
 .adventure-card span{font-size:30px}.adventure-card h3{font:800 18px 'Montserrat Alternates',sans-serif;color:#30204f;margin:14px 0 8px}.adventure-card p{font-size:14px;line-height:1.55;color:#594d68;margin:0}
 @media(max-width:800px){.photo-story-grid{grid-template-columns:1fr 1fr}.photo-story-grid img{height:210px}.photo-story-grid img:nth-child(2){height:240px}.photo-story-grid img:nth-child(3){grid-column:span 2;height:240px}.adventure-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.photo-story{padding:52px 18px}.photo-story-grid{grid-template-columns:1fr 1fr;gap:10px}.photo-story-grid img{height:165px;border-width:5px;border-radius:24px}.photo-story-grid img:nth-child(2){height:190px}.photo-story-grid img:nth-child(3){height:175px}.photo-story-tag{right:12px;top:-20px}.adventure-strip{padding:52px 18px}.adventure-grid{gap:10px}.adventure-card{padding:18px 14px;min-height:175px}.gallery-mosaic{grid-auto-rows:170px;gap:10px}.gallery-mosaic img{border-width:5px;border-radius:22px}}
+
+.team-photo-wall,.offer-photo-strip{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0}
+.team-photo-wall img,.offer-photo-strip img{width:100%;height:290px;object-fit:cover;border:8px solid #fff;border-radius:38px 26px 42px 28px;box-shadow:0 9px 0 rgba(48,32,79,.08)}
+.team-photo-wall img:nth-child(2),.offer-photo-strip img:nth-child(2){transform:rotate(1deg)}
+.offer-photo-strip{grid-template-columns:repeat(3,1fr);margin:42px 0 24px}
+.offer-photo-strip img{height:220px}
+.place-photo-note{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin:48px 0;padding:20px;background:#f2eafa;border-radius:40px 28px 42px 30px}
+.place-photo-note img{width:100%;height:320px;object-fit:cover;border:8px solid white;border-radius:34px 24px 38px 26px}
+.place-photo-note h2{font:800 clamp(26px,3vw,42px)/1.1 'Montserrat Alternates',sans-serif;color:#30204f}
+.place-photo-note p{line-height:1.7;color:#5e536c}
+.gallery-mosaic img:nth-child(5){transform:rotate(-1deg);height:230px}
+@media(max-width:650px){.team-photo-wall,.offer-photo-strip,.place-photo-note{grid-template-columns:1fr}.team-photo-wall img,.offer-photo-strip img{height:220px}.place-photo-note{padding:14px;gap:18px}.place-photo-note img{height:230px}.gallery-mosaic img:nth-child(5){grid-column:span 2;height:180px}}
