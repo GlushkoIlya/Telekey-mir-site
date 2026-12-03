@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800&display=swap');
+:root{--round:34px;--round-lg:52px}
+h1,h2,h3,.brand-name,.ticker span,.shift-card h3,.contact-section h2,.inner-hero h1,.section-title,.offer-copy h2,.team-story h2,.guide-card h3,.contact-card strong{font-family:"Montserrat Alternates","Manrope",sans-serif}
+.site-header{border-radius:0 0 24px 24px}
+.brand-mark{border-radius:16px 16px 16px 5px}
+.nav-cta,.button{border-radius:999px!important}
+.hero-photo-wrap,.places-photo,.team-photo-row img,.photo-band,.place-feature{border-radius:var(--round-lg)!important;overflow:hidden}
+.value-card,.shift-card,.parent-icon{border-radius:26px!important}
+.shift-card{overflow:hidden}
+.hero-photo-wrap{box-shadow:12px 16px 0 #a8df72!important}
+.value-card:nth-child(odd){border-radius:34px 34px 34px 8px!important}
+.value-card:nth-child(even){border-radius:8px 34px 34px 34px!important}
+.inner-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;padding:86px 8% 76px;background:#6c43a2;color:#fff;min-height:390px}
+.inner-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.17) 1.2px,transparent 1.2px);background-size:22px 22px;opacity:.55;mask-image:linear-gradient(90deg,black,transparent 70%)}
+.inner-hero-copy{position:relative;z-index:1;max-width:720px}
+.inner-hero .eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;color:#d9c8ef}
+.inner-hero .eyebrow span{color:#c8ff72;margin-right:8px}
+.inner-hero h1{font-size:clamp(42px,6.4vw,78px);line-height:1.08;letter-spacing:-.065em;margin:22px 0;color:#fff;font-weight:800}
+.inner-hero h1 em{color:#c8ff72;font-style:normal}
+.inner-hero-copy>p{max-width:590px;color:#eee6f7;font-size:15px;line-height:1.85}
+.breadcrumbs{margin-top:28px;display:flex;align-items:center;gap:12px;color:#d4c5e7;font-size:10px;font-weight:700;letter-spacing:.1em}
+.breadcrumbs span{color:#c8ff72}
+.inner-hero-art{position:relative;justify-self:center;width:min(310px,26vw);aspect-ratio:1;border:1px solid #ffffff45;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 24px #ffffff0b,0 0 0 50px #ffffff08}
+.inner-hero-art:before,.inner-hero-art:after{content:"";position:absolute;border:1px dashed #c8ff7270;border-radius:50%;inset:13%;transform:rotate(35deg) scaleX(.55)}
+.inner-hero-art:after{transform:rotate(-35deg) scaleX(.55)}
+.orbit-doodle{font-size:90px;color:#c8ff72;animation:floaty 7s ease-in-out infinite}
+.art-sun{position:absolute;right:5%;top:6%;font-size:50px;color:#ffc34d}
+.art-caption{position:absolute;bottom:18%;font-size:8px;letter-spacing:.2em;line-height:1.8;text-align:center;color:#fff}
+@keyframes floaty{50%{transform:translateY(-10px) rotate(14deg)}}
+.inner-section{padding:96px 8%;background:#fffaf2}
+.split-intro{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:start;margin-bottom:56px}
+.section-kicker{display:block;color:#856da0;font-size:10px;font-weight:800;letter-spacing:.16em;margin-bottom:18px}
+.section-title{font-size:clamp(35px,5vw,60px);line-height:1.18;letter-spacing:-.065em;font-weight:800;margin:0}
+.section-title em{font-style:normal;color:#6c43a2}
+.prose{color:#6c6179;font-size:14px;line-height:1.95}
+.prose p{margin:0 0 18px}
+.prose .lead-copy,.lead-copy{font-size:18px;font-weight:650;line-height:1.8;color:#30204f}
+.hand-note{display:inline-block;padding:10px 17px;background:#c8ff72;border-radius:50px;color:#30204f;font-size:12px;font-weight:800;transform:rotate(-3deg);margin-top:25px}
+.soft-card-grid{display:grid;gap:18px;margin-top:44px}
+.soft-card-grid.four{grid-template-columns:repeat(4,1fr)}
+.soft-card-grid.three{grid-template-columns:repeat(3,1fr)}
+.soft-card-grid.two{grid-template-columns:repeat(2,1fr)}
+.soft-card{padding:28px;border-radius:32px;min-height:205px;position:relative;overflow:hidden}
+.soft-card:after{content:"✳";position:absolute;right:14px;bottom:-30px;font-size:100px;opacity:.12}
+.soft-card>span{font:800 22px "Montserrat Alternates";color:#6c43a2}
+.soft-card h3{font-size:19px;margin:18px 0 8px;color:#30204f}
+.soft-card p{font-size:12px;line-height:1.8;color:#5f536f;max-width:330px}
+.lavender{background:#e8ddf7}.green{background:#e0f1cf}.peach{background:#ffe1d1}.yellow{background:#ffedc3}
+.photo-band{margin:0 8% 95px;position:relative;height:390px;overflow:hidden;border-radius:44px}
+.photo-band img{width:100%;height:100%;object-fit:cover}
+.photo-band:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#30204fbb,transparent)}
+.photo-band>div{position:absolute;z-index:1;left:7%;top:50%;transform:translateY(-50%);color:#fff}
+.photo-band span{font-size:10px;letter-spacing:.2em;color:#c8ff72;font-weight:800}
+.photo-band h2{font-size:clamp(36px,5vw,60px);line-height:1.1}
+.place-feature{height:410px;position:relative;overflow:hidden;border-radius:44px;margin:58px 0}
+.place-feature img{width:100%;height:100%;object-fit:cover}
+.place-feature:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#30204f55,transparent 55%)}
+.place-feature-note{position:absolute;z-index:1;right:30px;bottom:25px;display:flex;align-items:center;gap:14px;padding:16px 22px;background:#c8ff72;border-radius:20px;color:#30204f}
+.place-feature-note span{font-size:30px}.place-feature-note strong{font-size:10px;letter-spacing:.12em;line-height:1.6}
+.section-heading{display:flex;justify-content:space-between;gap:40px;margin-bottom:42px}
+.section-heading>p{max-width:390px;color:#72677f;line-height:1.9;font-size:13px}
+.offer-feature{display:grid;grid-template-columns:.7fr 1.3fr;gap:42px;padding:38px;border-radius:38px;margin:26px 0;overflow:hidden}
+.offer-feature.winter{background:#e8ddf7}.offer-feature.summer{background:#e0f1cf}.offer-feature.day{background:#ffe1d1}
+.offer-illustration{min-height:290px;border-radius:30px;background:#6c43a2;color:#c8ff72;display:grid;place-items:center;font-size:105px;position:relative}
+.offer-illustration span{position:absolute;right:18%;top:12%;font-size:45px;color:#ffc34d}
+.offer-copy{padding:5px 0}
+.offer-meta{font-size:9px;font-weight:800;letter-spacing:.15em;color:#6c43a2}
+.offer-copy h2{font-size:clamp(26px,3.4vw,42px);line-height:1.15;letter-spacing:-.05em;margin:14px 0}
+.offer-copy p,.offer-copy li{font-size:12px;line-height:1.9;color:#5f536f}
+.offer-copy ul{padding-left:18px}
+.offer-price{font:800 23px "Montserrat Alternates";margin:22px 0;color:#30204f}
+.offer-price small,.offer-price span{font:600 10px Manrope;color:#6c6179}
+.team-story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:55px 0}
+.team-story{min-height:280px;padding:30px;border-radius:35px;position:relative;overflow:hidden}
+.story-number{font:800 12px "Montserrat Alternates";color:#6c43a2}
+.team-story h2{font-size:26px;margin:42px 0 12px}
+.team-story p{font-size:13px;line-height:1.85;color:#5f536f}
+.parent-welcome{display:grid;grid-template-columns:1fr .6fr;align-items:center;gap:50px;margin-bottom:55px}
+.parent-illustration{width:220px;height:220px;border-radius:50%;background:#c8ff72;display:grid;place-items:center;font-size:95px;position:relative;justify-self:center;box-shadow:0 0 0 18px #c8ff722a,0 0 0 38px #c8ff7218}
+.parent-illustration span{position:absolute;right:3px;top:0;color:#6c43a2;font-size:42px}
+.parent-guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:40px 0 75px}
+.guide-card{padding:27px;border-radius:30px;color:#30204f;min-height:220px;transition:transform .25s}
+.guide-card:hover{transform:translateY(-5px)}
+.guide-card>span{font-size:9px;letter-spacing:.15em;font-weight:800;color:#6c43a2}
+.guide-card h3{font-size:21px;margin:26px 0 10px}
+.guide-card p{font-size:12px;line-height:1.8;color:#655971}
+.guide-card b{font-size:11px;color:#6c43a2}
+.parent-detail{padding:54px 0;border-top:1px solid #30204f1c;scroll-margin-top:100px}
+.parent-detail>p{max-width:760px;color:#6c6179;line-height:1.9}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0}
+.check-grid>div{padding:28px;background:#f1ebf8;border-radius:28px}
+.check-grid h3{font-size:18px}.check-grid li,.doc-list li{font-size:12px;line-height:2;color:#655971;margin:6px 0}
+.doc-list{padding-left:22px;max-width:900px;margin:25px 0}
+.note-box{padding:20px 24px;background:#e0f1cf;border-radius:22px;color:#3c4b2e;font-size:12px;line-height:1.8;margin:28px 0}
+.faq-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:9%}
+.faq-layout>div:first-child .lead-copy{font-size:14px;color:#70647e;line-height:1.9;margin:25px 0}
+.faq-list details{padding:21px 0;border-bottom:1px solid #30204f20}
+.faq-list summary{font:700 15px "Montserrat Alternates";cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:"+";width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:50%;background:#e8ddf7;color:#6c43a2;font-size:20px}
+.faq-list details[open] summary:after{content:"−";background:#c8ff72}
+.faq-list details p{font-size:12px;line-height:1.9;color:#6c6179;padding:12px 42px 0 0}
+.gallery-mosaic{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:15px;margin:60px 0 35px;align-items:center}
+.gallery-mosaic img{width:100%;height:270px;object-fit:cover;border-radius:28px}
+.gallery-mosaic img:first-child{height:340px}
+.gallery-mosaic img:nth-child(2){transform:translateY(24px)}
+.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.contact-card{min-height:235px;padding:27px;border-radius:32px;display:flex;flex-direction:column;position:relative;color:#30204f;transition:transform .2s}
+.contact-card:hover{transform:translateY(-5px)}
+.contact-card>span{font-size:30px;margin-bottom:28px}
+.contact-card small{font-size:9px;letter-spacing:.15em;font-weight:800;color:#6c43a2}
+.contact-card strong{font-size:17px;margin-top:10px;overflow-wrap:anywhere}
+.contact-card b{position:absolute;right:25px;bottom:22px;font-size:22px;color:#6c43a2}
+.contact-social{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:85px;padding:48px;background:#e8ddf7;border-radius:38px}
+.contact-social p{max-width:300px;color:#655971;font-size:13px;line-height:1.8}
+.fine-print{font-size:10px;color:#81748d;line-height:1.7}
+@media(max-width:1000px){.soft-card-grid.four{grid-template-columns:repeat(2,1fr)}.offer-feature{grid-template-columns:.6fr 1.4fr}.inner-section{padding:78px 6%}}
+@media(max-width:720px){.inner-hero{grid-template-columns:1fr;padding:64px 7% 55px;min-height:0}.inner-hero-art{position:absolute;width:145px;right:-28px;top:26px;opacity:.55}.inner-hero h1{font-size:clamp(38px,11vw,60px);max-width:90%}.inner-hero-copy>p{max-width:85%;font-size:13px}.breadcrumbs{font-size:8px}.inner-section{padding:66px 7%}.split-intro,.parent-welcome,.faq-layout{grid-template-columns:1fr;gap:28px}.soft-card-grid.four,.soft-card-grid.three,.soft-card-grid.two,.team-story-grid,.parent-guide-grid,.contact-cards{grid-template-columns:1fr}.soft-card{min-height:0}.photo-band{margin:0 7% 65px;height:300px}.place-feature{height:290px;margin:38px 0}.section-heading{display:block}.section-heading>p{margin-top:20px}.offer-feature{grid-template-columns:1fr;padding:22px;border-radius:28px;gap:22px}.offer-illustration{min-height:160px;font-size:78px}.team-story{min-height:220px}.team-story h2{margin-top:25px}.parent-illustration{width:160px;height:160px;font-size:70px}.check-grid{grid-template-columns:1fr}.gallery-mosaic{grid-template-columns:1fr 1fr}.gallery-mosaic img,.gallery-mosaic img:first-child{height:190px}.gallery-mosaic img:first-child{grid-column:1/-1}.gallery-mosaic img:nth-child(2){transform:none}.contact-social{align-items:flex-start;flex-direction:column;padding:30px;border-radius:28px}.contact-card{min-height:190px}.place-feature-note{right:12px;bottom:12px;padding:12px 15px}}
