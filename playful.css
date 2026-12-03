@@ -132,3 +132,19 @@ body{font-size:16px;line-height:1.7}
   .photo-story-grid img,.gallery-mosaic img,.team-photo-row img,.team-photo-wall img,.offer-photo-strip img{max-height:340px}
   .places-photo img,.photo-band img,.place-feature img{max-height:420px}
 }
+
+
+/* Финальная настройка: комфортное чтение, включая подписи и служебный текст */
+html{font-size:17px}
+body{font-size:17px;line-height:1.75}
+p,li,.prose,.fine-print,.note-box,.faq-list details p,.offer-meta,.offer-price small,.offer-price span,
+.photo-story-head p,.photo-story-tag,.photo-label,.hero-note,.about-aside,.breadcrumbs,
+.section-kicker,.eyebrow,.art-caption,.place-photo-note p,.adventure-card p{font-size:16px;line-height:1.7}
+.announcement,.main-nav>a:not(.nav-cta),.nav-cta,.button,.text-link{font-size:15px}
+.section-kicker,.eyebrow,.offer-meta{letter-spacing:.08em}
+.photo-story-tag,.photo-label,.floating-sticker small{font-size:14px}
+.offer-copy p,.offer-copy li,.offer-feature .offer-copy>ul{font-size:17px;line-height:1.8}
+.offer-photo-strip{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.offer-photo-strip img{height:auto;max-height:340px;min-height:220px;object-fit:contain;background:#fff;padding:5px;transform:none!important}
+@media(max-width:650px){.offer-photo-strip{grid-template-columns:1fr 1fr}.offer-photo-strip img{min-height:150px;max-height:260px}.offer-photo-strip img:last-child{grid-column:1/-1}}
+@media(max-width:520px){body{font-size:16px}.announcement{font-size:13px}.main-nav>a:not(.nav-cta){font-size:16px}.fine-print,.breadcrumbs,.offer-meta,.photo-label{font-size:15px}}
