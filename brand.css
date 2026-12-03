@@ -174,3 +174,9 @@ h1,h2,h3,.brand-name,.ticker span,.shift-card h3,.contact-section h2{font-family
 .about-section:after,.places-section:after{content:"✳  ✧  ✳";position:absolute;right:4%;top:38px;color:#6c43a226;font-size:28px;letter-spacing:18px;pointer-events:none}
 .hero:before{border-style:dashed}
 .hero:after{border-radius:50%}
+
+
+/* Official brand assets */
+.brand{display:inline-flex;align-items:center;flex:0 0 auto;min-width:0}
+.brand-logo{display:block;width:auto;height:52px;max-width:min(230px,42vw);object-fit:contain;object-position:left center}
+@media(max-width:640px){.brand-logo{height:42px;max-width:190px}}
