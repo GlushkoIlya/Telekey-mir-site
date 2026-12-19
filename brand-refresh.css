@@ -659,3 +659,25 @@ button, a { -webkit-tap-highlight-color: rgba(235, 119, 34, .16); }
 
 .home-base-card{flex-basis:clamp(320px,32vw,410px)}
 @media(max-width:700px){.home-base-card{flex-basis:84vw}}
+
+
+/* Responsive media and gallery performance pass. */
+.hero-photo { height: clamp(270px, 34vw, 440px); max-height: 440px; object-fit: cover !important; object-position: center 32%; }
+@media (max-width: 760px) { .hero-photo { height: clamp(230px, 62vw, 340px); max-height: 340px; object-position: center 28%; } }
+.offer-feature, .offer-feature .offer-copy, .offer-feature .offer-photo { min-width: 0; }
+.offer-feature .offer-copy, .offer-feature .offer-copy * { overflow-wrap: anywhere; }
+.offer-feature .offer-photo { align-self: start; }
+.offer-photo-strip, .offer-photo-strip img { min-width: 0; }
+.diary-video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 0; overflow: hidden; border-radius: 14px; background: #17131d; }
+.diary-video-frame > .diary-video-embed { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-height: 0; border: 0; }
+.diary-video-load { position: absolute; z-index: 2; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; width: 100%; border: 0; color: #fff; background: radial-gradient(circle at center, #583786 0, #30204f 58%, #17131d 100%); font: 800 13px/1.4 Manrope, sans-serif; cursor: pointer; }
+.diary-video-load span:first-child { display: grid; place-items: center; width: 58px; height: 58px; padding-left: 4px; border: 1px solid #ffffffa0; border-radius: 50%; background: #ffffff20; font-size: 22px; }
+.diary-video-load:hover { background: radial-gradient(circle at center, #7048a8 0, #30204f 65%, #17131d 100%); }
+.diary-video-load:focus-visible, .gallery-show-more:focus-visible { outline: 3px solid #88b92a; outline-offset: 3px; }
+.gallery-show-more { display: none; margin: 18px auto 0; min-height: 44px; padding: 0 22px; border: 0; border-radius: 30px; color: #fff; background: #583786; font: 800 12px/1 Manrope, sans-serif; cursor: pointer; }
+@media (max-width: 600px) {
+  .gallery-mosaic > img:nth-child(n+9) { display: none; }
+  .gallery-mosaic.is-expanded > img:nth-child(n+9) { display: block; }
+  .gallery-show-more { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .diary-video-load { transition: none; } }
