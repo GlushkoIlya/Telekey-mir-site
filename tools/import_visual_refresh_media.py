@@ -103,7 +103,7 @@ def main():
 </div>'''
     if 'places-carousel-block' not in s:
         s=replace_once(s,r'<div class="places-archive-block">.*?</div><p class="fine-print">Адреса и условия проживания',carousel+'<p class="fine-print">Адреса и условия проживания',"places archive gallery")
-    s=s.replace('</div>\\n<div class="soft-card-grid three">','<div class="soft-card-grid three">',1)
+    s=s.replace('</div>'+chr(10)+'<div class="soft-card-grid three">','<div class="soft-card-grid three">',1)
     p.write_text(s,encoding="utf-8")
 
     # Use the original brand wordmark on a small light tile in dark footers on every page.
@@ -159,3 +159,5 @@ if __name__=="__main__": main()
 # Re-run importer after correcting markup boundaries.
 
 # Idempotent importer rerun to repair already-imported page markup.
+
+# Fix the extra wrapper left by the first carousel conversion.
