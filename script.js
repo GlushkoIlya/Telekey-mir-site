@@ -15,7 +15,7 @@ document.querySelectorAll('img[data-fallback]').forEach((image) => {
 });
 
 // Keep images usable even if a remote fallback is temporarily unavailable.
-document.querySelectorAll('img').forEach((image) => {
+document.querySelectorAll('img:not([data-fallback])').forEach((image) => {
   image.addEventListener('error', () => image.classList.add('image-unavailable'));
 });
 
