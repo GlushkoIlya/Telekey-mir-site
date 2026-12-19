@@ -1,0 +1,38 @@
+name: Curate archive photos across the site
+on:
+  push:
+    branches:
+      - visual-refresh
+    paths:
+      - 'tools/import_visual_refresh_media.py'
+      - '.github/workflows/visual-refresh-media.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: visual-refresh
+          fetch-depth: 0
+      - name: Download original photo archive
+        uses: actions/download-artifact@v4
+        with:
+          name: telekey-original-site-images
+          path: archive
+          repository: ${{ github.repository }}
+          run-id: 50527655369
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install image tools
+        run: python -m pip install Pillow
+      - name: Import selected photos and update layouts
+        run: python tools/import_visual_refresh_media.py --archive archive --repo .
+      - name: Commit and push refreshed pages and media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html team.html places.html brand-refresh.css photo-carousel.js photos logo
+          git commit -m "Refresh site photography and compact places carousel" || exit 0
+          git push origin visual-refresh
