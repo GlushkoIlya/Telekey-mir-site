@@ -28,3 +28,5 @@ for name in sorted(missing):
     print("NOT_FOUND:",name)
 if missing:
     raise SystemExit(2)
+
+# Trigger lookup after enabling workflow on default branch.
