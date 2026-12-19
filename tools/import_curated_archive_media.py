@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Import a small, verified set of non-identifying facility photos from the archive."""
+# Re-runnable importer: copies only the approved facility-photo shortlist.
+# The archive is retained as a separate Actions artifact.
 from pathlib import Path
 import csv
+import re
 import shutil
 from PIL import Image
 
@@ -54,9 +57,10 @@ def main():
   </div>
   <p class="fine-print">Фотографии помогают представить формат площадки. Конкретные условия проживания и инфраструктуру каждой смены уточняйте в её описании у организаторов.</p>
 </div>"""
-    if old_note not in html:
-        raise SystemExit("Не найден ожидаемый блок place-photo-note; страницу не меняю.")
-    html = html.replace(old_note, new_note, 1)
+    match = re.search(r'<div class="place-photo-note">.*?</div></div>', html, flags=re.S)
+    if not match:
+        raise SystemExit("Не найден блок place-photo-note; страницу не меняю.")
+    html = html[:match.start()] + new_note + html[match.end():]
     page.write_text(html, encoding="utf-8")
 
     css_path = Path("brand-refresh.css")
