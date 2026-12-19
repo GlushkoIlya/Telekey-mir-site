@@ -167,7 +167,9 @@ class ImageCrawler:
         for match in CSS_URL_RE.finditer(css_text or ""):
             value = match.group(2).strip()
             if value and not value.startswith(("data:", "#")):
-                self.add_image(value, css_url, block, "css-background")
+                absolute = clean_url(value, css_url)
+                if absolute:
+                    self.add_image(absolute, page_url, block, "css-background")
 
     def inspect_page(self, url: str, html: str):
         soup = BeautifulSoup(html, "html.parser")
