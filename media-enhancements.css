@@ -266,3 +266,111 @@
     left: 8px;
   }
 }
+
+
+/* Other compact labels used on interior pages. */
+.place-feature-note {
+  box-sizing: border-box;
+  max-width: calc(100% - 24px);
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: clamp(10px, 2vw, 16px) clamp(12px, 2.5vw, 22px);
+}
+
+.place-feature-note > strong {
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(8px, .5vw + 7px, 10px);
+  line-height: 1.4;
+  letter-spacing: .07em;
+  overflow-wrap: anywhere;
+}
+
+.place-feature-note > span {
+  flex: 0 0 auto;
+  font-size: clamp(20px, 4vw, 30px);
+  line-height: 1;
+}
+
+.hand-note {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 14px;
+  font-size: clamp(10px, 2.8vw, 12px) !important;
+  line-height: 1.4 !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.offer-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  max-width: 100%;
+  min-width: 0;
+  font-size: clamp(20px, 5vw, 26px) !important;
+  line-height: 1.35 !important;
+}
+
+.offer-price small,
+.offer-price span {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+  font-size: clamp(12px, 3vw, 15px) !important;
+  line-height: 1.5 !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.form-note,
+.note-box {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.soft-card {
+  isolation: isolate;
+}
+
+.soft-card:after {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.soft-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 760px) {
+  .place-feature-note {
+    right: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    gap: 6px 8px;
+    padding: 9px 11px;
+  }
+
+  .place-feature-note > strong {
+    font-size: 8px;
+    letter-spacing: .04em;
+  }
+
+  .place-feature-note > span {
+    font-size: 20px;
+  }
+
+  .offer-price {
+    gap: 3px 8px;
+  }
+
+  .soft-card {
+    min-width: 0;
+  }
+}
