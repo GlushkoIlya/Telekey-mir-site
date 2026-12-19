@@ -181,3 +181,20 @@ input,select,textarea{font:inherit;max-width:100%}
 .media-video-side strong{font:800 23px/1.05 "Montserrat Alternates",sans-serif}
 .media-video-side small{color:rgba(255,255,255,.7);font-size:10px}
 @media(max-width:760px){.gallery-section-heading{align-items:flex-start;flex-direction:column;gap:8px}.media-video-feature{grid-template-columns:56px minmax(0,1fr);gap:18px;padding:26px 22px}.media-video-mark{width:54px;height:54px;font-size:18px}.media-video-side{grid-column:2;justify-self:start;max-width:none;padding:14px 18px;transform:none}.media-video-side strong{font-size:18px}.media-video-copy h2{font-size:27px}.media-video-copy p{font-size:14px}}
+
+
+/* On-site video library */
+.home-video-section{padding:clamp(52px,7vw,96px) 0;background:#f5f1fa}
+.home-video-inner{width:min(1160px,calc(100% - 48px));margin:auto}
+.home-video-heading{max-width:720px;margin-bottom:28px}
+.home-video-heading h2{font:800 clamp(30px,4vw,48px)/1.1 "Montserrat Alternates",sans-serif;color:var(--brand-purple)}
+.home-video-heading p{color:var(--muted);line-height:1.7}
+.video-player-slot{overflow:hidden;border-radius:24px;background:#17131d;box-shadow:0 18px 50px rgba(38,20,55,.16)}
+.camp-video-player{display:block;width:100%;max-height:680px;aspect-ratio:16/9;background:#17131d;object-fit:contain}
+.video-empty{padding:22px;border:1px dashed rgba(88,55,134,.35);border-radius:16px;color:var(--muted);line-height:1.6}
+.diary-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
+.diary-video-card{min-width:0;padding:18px;border:1px solid var(--line);border-radius:22px;background:#fff}
+.diary-video-card h3{margin:0 0 6px;color:var(--brand-purple);font:800 19px "Montserrat Alternates",sans-serif}
+.diary-video-meta{margin:0 0 14px;color:var(--muted);font-size:13px}
+.diary-video-player{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#17131d;object-fit:contain}
+@media(max-width:700px){.diary-video-grid{grid-template-columns:1fr}.home-video-inner{width:min(100% - 32px,1160px)}}
