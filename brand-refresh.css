@@ -728,3 +728,29 @@ button, a { -webkit-tap-highlight-color: rgba(235, 119, 34, .16); }
 /* Let the carousel calculate its own landscape height from its aspect ratio. */
 .offer-feature>.offer-photo>.shift-photo-carousel{height:auto!important;min-height:0!important;aspect-ratio:16/10!important;}
 .offer-feature>.offer-photo>img{height:auto!important;aspect-ratio:16/10!important;}
+
+
+/* Homepage: three venue cards remain visible; each owns its own photo carousel. */
+.home-base-carousel{padding:clamp(16px,2.3vw,26px);}
+.home-base-carousel-head{justify-content:flex-start;margin-bottom:18px;}
+.home-base-carousel-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;overflow:visible;padding:0;}
+.home-base-card{display:flex;flex-direction:column;flex:initial;min-width:0;}
+.home-venue-gallery{position:relative;overflow:hidden;background:#eee8f5;}
+.home-venue-slide{margin:0;}
+.home-venue-slide[hidden]{display:none!important;}
+.home-venue-slide img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center;}
+.home-venue-slide figcaption{position:absolute;left:10px;bottom:10px;padding:6px 9px;border-radius:999px;background:rgba(47,29,75,.78);color:#fff;font-size:10px;font-weight:700;}
+.home-venue-controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 12px;background:#f4f0f8;color:#675a74;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;}
+.home-venue-controls button{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(88,55,134,.18);border-radius:50%;background:#fff;color:#583786;font-size:16px;cursor:pointer;}
+.home-venue-controls button:hover{background:#583786;color:#fff;}
+.home-base-card-copy{flex:1;padding:16px 18px 19px;}
+.home-base-card-copy>span{color:#80669c;font-size:9px;font-weight:800;letter-spacing:.1em;}
+.home-base-card-copy h3{margin:8px 0;color:#583786;font:800 19px/1.2 "Montserrat Alternates",sans-serif;}
+.home-base-card-copy p{min-height:54px;margin:0 0 12px;color:#62566f;font-size:12px;line-height:1.65;}
+.home-base-card-copy a{color:#583786;font-size:11px;font-weight:800;text-decoration:none;}
+.home-base-card[data-home-venue-carousel] .home-base-card-copy a:hover{color:#88b92a;}
+.home-base-card[data-home-venue-carousel]:first-child{opacity:.88;}
+.home-base-card[data-home-venue-carousel]:first-child .home-venue-slide img{filter:saturate(.78);}
+.home-base-carousel-note{margin:14px 0 0;color:#71647e;font-size:10px;line-height:1.6;}
+@media(max-width:900px){.home-base-carousel-track{grid-template-columns:repeat(2,minmax(0,1fr));}.home-base-card-copy p{min-height:0;}}
+@media(max-width:600px){.home-base-carousel-track{grid-template-columns:1fr;gap:14px;}.home-base-card-copy{padding:15px 16px 18px;}}
