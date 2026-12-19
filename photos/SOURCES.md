@@ -6,15 +6,20 @@
 
 | Файл | Источник |
 |---|---|
-| `photos/team/corgi-organizers.png` | [Телекей — команда](https://telekeymir.ru/camp/team), блок с КОРГами |
-| `photos/team/masters-team.png` | [Телекей — анкета/страница мастеров](https://telekeymir.ru/camp/counselors_form), фото DSC_0914 |
-| `photos/team/keepers-team.png` | [Телекей — команда](https://telekeymir.ru/camp/team), общий снимок вожатского отряда |
-| `photos/team/psychologists-portrait.png`, `psychologists-workshop.png` | [Главная Телекей](https://telekeymir.ru/), фотоматериалы блока T921 |
-| `photos/team/keepers-lighthouse.png` | [Телекей — команда](https://telekeymir.ru/camp/team), фирменный прозрачный знак Хранителей Маяка |
-| `logo/footer-white.png` | [Главная Телекей](https://telekeymir.ru/), белый логотип для тёмного подвала |
+| `photos/team/corgi-organizers.png` | Исходник `camp__team__t-col__002__image.png`; [Телекей — команда](https://telekeymir.ru/camp/team), блок с КОРГами |
+| `photos/team/masters-team.png` | Исходник `camp__counselors-form__t-quiz-result-img-wrapper__001__dsc-0914-resized-rou.png`; [Телекей — анкета/страница мастеров](https://telekeymir.ru/camp/counselors_form), фото DSC_0914 |
+| `photos/team/keepers-team.png` | Исходник `camp__team__t-align-center__002__image.png`; [Телекей — команда](https://telekeymir.ru/camp/team), общий снимок вожатского отряда |
+| `photos/team/psychologists-portrait.png` | Исходник `home__t921-bgimg__001__9tlqvtkmoxq1jpg.png`; [Главная Телекей](https://telekeymir.ru/), блок T921 |
+| `photos/team/psychologists-workshop.png` | Исходник `home__t921-bgimg__003__1jpg.png`; [Главная Телекей](https://telekeymir.ru/), блок T921 |
+| `photos/team/keepers-lighthouse.png` | Исходник `camp__team__t-col__004__noroot.png`; [Телекей — команда](https://telekeymir.ru/camp/team), фирменный прозрачный знак Хранителей Маяка |
+| `logo/footer-white.png` | Исходник `home__t463-col__002__noroot.png`; [Главная Телекей](https://telekeymir.ru/), белый логотип на прозрачном фоне для тёмного подвала |
 | `logo/project-telekey-lavka.jpg` | [Телекей Лавка](https://telekeymir.ru/telekeylavka) |
 | `logo/project-telekey-art.png` | [Телекей Арт](https://telekeymir.ru/info) |
 | `logo/project-telekey-camp-plus.png` | [Телекей КЭМП+](https://telekeymir.ru/camp_plus) |
+
+| `logo/project-telekey-lavka.jpg` | Исходник `telekeylavka__page-content__001__d3db718d-4778-4bc4-8.jpg` |
+| `logo/project-telekey-art.png` | Исходник `info__t-align-center__005__photo.png` |
+| `logo/project-telekey-camp-plus.png` | Исходник `camp-plus__tmenu-mobile-burgerlogo__001__image.png` |
 
 ## Площадки
 
@@ -28,5 +33,5 @@
 
 - Фотографии официальных площадок показывают сами объекты, но не означают, что каждый корпус, номер или услуга будет задействована в конкретной смене.
 - Описание инфраструктуры на странице площадок отделено от условий проживания конкретной смены.
-- Для проекта «Телекей Арт» используется описание по материалам его официальной галереи; неподтверждённые даты, цены и расписание не добавлялись.
+- Страница «Телекей Арт» по адресу `https://telekeymir.ru/info` не отдала доступное текстовое содержимое при проверке; карточка проекта поэтому не приписывает ему неподтверждённую программу.
 - Согласие на публичную публикацию детских фотографий подтверждено владельцем проекта.
