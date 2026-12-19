@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Import a small, verified set of non-identifying facility photos from the archive."""
+# Re-runnable importer: copies only the approved facility-photo shortlist.
 from pathlib import Path
 import csv
 import re
