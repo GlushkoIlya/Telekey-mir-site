@@ -724,3 +724,7 @@ button, a { -webkit-tap-highlight-color: rgba(235, 119, 34, .16); }
 .inner-section>.photo-story-head{width:min(100%,1120px);margin:46px auto 22px;text-align:center;}
 .inner-section>.photo-story-head h2{max-width:900px;margin:10px auto 12px;color:#43286d;font:800 clamp(25px,3.2vw,38px)/1.2 "Montserrat Alternates",sans-serif;}
 .inner-section>.photo-story-head p{max-width:720px;margin:0 auto;color:#51465f;font-size:14px;line-height:1.75;}
+
+/* Let the carousel calculate its own landscape height from its aspect ratio. */
+.offer-feature>.offer-photo>.shift-photo-carousel{height:auto!important;min-height:0!important;aspect-ratio:16/10!important;}
+.offer-feature>.offer-photo>img{height:auto!important;aspect-ratio:16/10!important;}
