@@ -382,3 +382,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# GitHub Actions archival workflow is configured in .github/workflows/archive-original-images.yml
