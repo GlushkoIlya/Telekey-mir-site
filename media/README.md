@@ -18,6 +18,8 @@
 |---|---|
 | `camp-team-01.jpg` | `photos/team/` |
 | `camp-team-02.jpg` | `photos/team/` |
+| `camp-team-03.jpg` | `photos/team/` |
+| `camp-team-04.jpg` | `photos/team/` |
 | `camp-activity-01.jpg` | `photos/activities/` |
 | `camp-place-01.jpg` | `photos/places/` |
 | `camp-place-02.jpg` | `photos/places/` |
