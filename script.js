@@ -1,3 +1,24 @@
+// Recover local-first photos when a reserved local file has not been uploaded yet.
+document.querySelectorAll('img[data-fallback]').forEach((image) => {
+  image.addEventListener('error', () => {
+    const fallback = image.dataset.fallback;
+    if (!fallback || image.dataset.fallbackTried === 'true') {
+      image.classList.add('image-unavailable');
+      return;
+    }
+    image.dataset.fallbackTried = 'true';
+    image.src = fallback;
+  });
+  if (image.complete && image.naturalWidth === 0) {
+    image.dispatchEvent(new Event('error'));
+  }
+});
+
+// Keep images usable even if a remote fallback is temporarily unavailable.
+document.querySelectorAll('img').forEach((image) => {
+  image.addEventListener('error', () => image.classList.add('image-unavailable'));
+});
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.main-nav');
 
