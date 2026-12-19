@@ -561,7 +561,7 @@ button, a { -webkit-tap-highlight-color: rgba(235, 119, 34, .16); }
 
 /* 2026 visual refinement: consistent, content-sized media frames and compact sections. */
 .life-section{
-  min-height:min(100svh,900px);
+  min-height:100svh;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   align-items:stretch;
 }
