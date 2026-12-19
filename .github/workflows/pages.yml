@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Configure Pages
+      - name: Install image audit dependency\n        run: python -m pip install Pillow\n      - name: Audit site images and local references\n        run: python tools/audit_site_images.py\n      - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
