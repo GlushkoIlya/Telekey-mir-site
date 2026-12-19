@@ -162,3 +162,22 @@ input,select,textarea{font:inherit;max-width:100%}
 .not-found-nav a{display:inline-flex;padding:11px 16px;border:1px solid var(--line);border-radius:24px;color:var(--brand-purple);font-size:12px;font-weight:800;background:#fff}
 .not-found-nav a:hover{background:var(--brand-purple);color:#fff}
 @media(max-width:760px){.footer-nav{gap:10px 16px}.footer-nav a{font-size:11px}.not-found-nav{margin-top:36px}}
+
+
+/* Media gallery: clear separation between photo archive and current video diaries. */
+.gallery-section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:42px 0 18px}
+.gallery-section-heading .section-kicker{display:block;color:var(--brand-purple);font-weight:800;letter-spacing:.12em}
+.gallery-section-heading p{max-width:420px;margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.gallery-mosaic{margin-top:0}
+.media-video-feature{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) minmax(170px,.55fr);align-items:center;gap:28px;overflow:hidden;margin:54px 0 28px;padding:clamp(26px,5vw,54px);border-radius:28px;background:var(--brand-purple);color:#fff}
+.media-video-mark{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--brand-orange);color:#fff;font-size:25px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.media-video-copy{position:relative;z-index:1;max-width:620px}
+.media-video-copy .section-kicker{color:var(--brand-green-light);font-size:11px;font-weight:800;letter-spacing:.14em}
+.media-video-copy h2{margin:12px 0 14px;font:800 clamp(25px,3.4vw,42px)/1.12 "Montserrat Alternates",sans-serif;letter-spacing:-.04em}
+.media-video-copy h2 em{color:var(--brand-green-light);font-style:normal}
+.media-video-copy p{max-width:570px;margin:0 0 24px;color:rgba(255,255,255,.84);font-size:15px;line-height:1.75}
+.media-video-side{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;justify-self:end;max-width:210px;padding:22px;border:1px solid rgba(255,255,255,.28);border-radius:20px;transform:rotate(3deg)}
+.media-video-side span{color:var(--brand-green-light);font-size:9px;font-weight:800;letter-spacing:.14em}
+.media-video-side strong{font:800 23px/1.05 "Montserrat Alternates",sans-serif}
+.media-video-side small{color:rgba(255,255,255,.7);font-size:10px}
+@media(max-width:760px){.gallery-section-heading{align-items:flex-start;flex-direction:column;gap:8px}.media-video-feature{grid-template-columns:56px minmax(0,1fr);gap:18px;padding:26px 22px}.media-video-mark{width:54px;height:54px;font-size:18px}.media-video-side{grid-column:2;justify-self:start;max-width:none;padding:14px 18px;transform:none}.media-video-side strong{font-size:18px}.media-video-copy h2{font-size:27px}.media-video-copy p{font-size:14px}}
