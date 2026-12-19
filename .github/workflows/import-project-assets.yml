@@ -45,3 +45,5 @@ jobs:
           git fetch origin projects-and-layout-refresh
           git rebase origin/projects-and-layout-refresh
           git push origin projects-and-layout-refresh
+
+# Trigger a fresh import against the latest reviewed site structure.
