@@ -777,3 +777,46 @@ button, a { -webkit-tap-highlight-color: rgba(235, 119, 34, .16); }
  .value-card{padding:22px 20px;}
  .value-card h3{font-size:21px;}
 }
+
+
+/* Mobile values cards: full-width layout prevents heading clipping. */
+@media (max-width: 700px) {
+  .values-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    gap: 12px;
+  }
+  .values-grid > .value-card {
+    display: block !important;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 22px 20px;
+    overflow: visible !important;
+  }
+  .values-grid > .value-card h3 {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    margin: 10px 0 8px;
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.02em;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere;
+    word-break: normal !important;
+    hyphens: auto;
+  }
+  .values-grid > .value-card p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 380px) {
+  .values-grid > .value-card { padding: 20px 16px; }
+  .values-grid > .value-card h3 { font-size: 21px !important; }
+}
