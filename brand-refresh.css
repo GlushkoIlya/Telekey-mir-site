@@ -201,9 +201,10 @@ input,select,textarea{font:inherit;max-width:100%}
 
 
 /* Shift cards: dedicated, distinct official-photo slots. */
-.offer-photo{position:relative;overflow:hidden;aspect-ratio:16/9;background:#e9e0f4;border-radius:22px 22px 0 0}
+.offer-photo{position:relative;grid-column:1;grid-row:1;overflow:hidden;aspect-ratio:4/5;min-height:290px;background:#e9e0f4;border-radius:30px}
 .offer-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .offer-feature{overflow:hidden}
-.offer-feature .offer-illustration{margin-top:18px}
+.offer-feature .offer-illustration{display:none}
+.offer-feature .offer-copy{grid-column:2;grid-row:1}
 img.image-unavailable{visibility:hidden}
 @media(max-width:700px){.offer-photo{aspect-ratio:16/10}}
