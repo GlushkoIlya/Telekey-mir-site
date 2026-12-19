@@ -29,6 +29,9 @@
     });
     const requested = location.hash.startsWith('#base-') ? location.hash.slice(6) : '';
     const initial = tabs.find((tab) => tab.dataset.baseTarget === requested) || tabs.find((tab) => tab.classList.contains('is-active')) || tabs[0];
-    if (initial) activate(initial.dataset.baseTarget);
+    if (initial) {
+      activate(initial.dataset.baseTarget);
+      if (requested) panels.find((panel) => panel.dataset.basePanel === requested)?.scrollIntoView({block: 'start'});
+    }
   });
 })();
