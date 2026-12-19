@@ -11,7 +11,7 @@
 | `photos/team/keepers-team.png` | Исходник `camp__team__t-align-center__002__image.png`; [Телекей — команда](https://telekeymir.ru/camp/team), общий снимок вожатского отряда |
 | `photos/team/psychologists-portrait.png` | Исходник `home__t921-bgimg__001__9tlqvtkmoxq1jpg.png`; [Главная Телекей](https://telekeymir.ru/), блок T921 |
 | `photos/team/psychologists-workshop.png` | Исходник `home__t921-bgimg__003__1jpg.png`; [Главная Телекей](https://telekeymir.ru/), блок T921 |
-| `photos/team/keepers-lighthouse.png` | Исходник `camp__team__t-col__004__noroot.png`; [Телекей — команда](https://telekeymir.ru/camp/team), фирменный прозрачный знак Хранителей Маяка |
+| `logo/keepers-lighthouse.png` | Исходник `camp__team__t-col__004__noroot.png`; [Телекей — команда](https://telekeymir.ru/camp/team), фирменный прозрачный знак Хранителей Маяка |
 | `logo/footer-white.png` | Исходник `home__t463-col__002__noroot.png`; [Главная Телекей](https://telekeymir.ru/), белый логотип на прозрачном фоне для тёмного подвала |
 | `logo/project-telekey-lavka.jpg` | [Телекей Лавка](https://telekeymir.ru/telekeylavka) |
 | `logo/project-telekey-art.png` | [Телекей Арт](https://telekeymir.ru/info) |
