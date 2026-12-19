@@ -248,3 +248,10 @@ img.image-unavailable{visibility:hidden}
 .diary-video-open{display:inline-block;margin-top:12px;color:var(--brand-purple);font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .diary-video-card .diary-video-embed{min-height:0}
 .gallery-mosaic img{display:block;min-width:0;min-height:180px;object-fit:cover;background:#eee8f4}
+
+
+/* Stable responsive frame sizing for third-party video embeds. */
+.diary-video-frame{position:relative;width:100%;aspect-ratio:16/9;min-height:0;overflow:hidden;border-radius:14px;background:#17131d}
+.diary-video-frame>.diary-video-embed{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:100%;aspect-ratio:auto;border:0;border-radius:0}
+.diary-video-card .diary-video-open{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 12px;border:1px solid rgba(88,55,134,.22);border-radius:10px;background:#f6f1fb;color:#583786;font-size:13px;font-weight:800;text-decoration:none}
+.diary-video-card .diary-video-open:hover{background:#eee5f8;text-decoration:underline}
