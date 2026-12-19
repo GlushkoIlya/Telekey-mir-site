@@ -15,7 +15,7 @@ FILES = {
     "photos/general/archive-moment-04.jpg": "camp__gallery__t680-bgimg__007__a6a5f1299xk-1.jpeg",
     "photos/general/archive-moment-05.jpg": "camp__gallery__t680-bgimg__009__a83l-6izxqk-1.jpeg",
     "photos/general/archive-moment-06.jpg": "camp__gallery__t680-bgimg__011__byl4cw6u11k-1.jpeg",
-    "photos/general/archive-moment-07.jpg": "camp__gallery__t680-bgimg__013__dkb73h4ay1k-1.jpeg",
+    "photos/general/archive-moment-07.jpg": "camp__gallery__t680-bgimg__013__dkb73h4ay1s-1.jpeg",
     "photos/general/archive-moment-08.jpg": "camp__gallery__t680-bgimg__015__efvrexceo64-1.jpeg",
     "photos/general/archive-moment-09.jpg": "camp__gallery__t680-bgimg__017__fbhgyst6q8i-1.jpeg",
     "photos/general/archive-moment-10.jpg": "camp__gallery__t680-bgimg__019__aensshvzudg-1.jpeg",
@@ -149,3 +149,5 @@ def main():
     p.write_text(s,encoding="utf-8")
     print("UPDATED index.html, team.html, places.html, all footer logos, CSS and carousel JS")
 if __name__=="__main__": main()
+
+# Refresh import workflow trigger.
