@@ -12,3 +12,5 @@
 .base-explorer-panel{min-height:0}
 @media(max-width:760px){.venue-carousel-track{gap:10px}.venue-carousel-track figure{flex-basis:86%}.venue-carousel-track img{height:clamp(190px,58vw,270px)}.venue-carousel-controls button{width:36px;height:36px}}
 @media(max-width:380px){.venue-carousel-track figure{flex-basis:92%}.venue-carousel-track img{height:190px}}
+
+.venue-carousel-controls button:disabled{opacity:.35;cursor:default;transform:none}
