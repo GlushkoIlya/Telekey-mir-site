@@ -506,3 +506,12 @@
     left: 0 !important;
   }
 }
+
+
+/* On phones, remove the two decorative hero stickers entirely.
+   Their lettering is not reliable across narrow viewports and zoom levels. */
+@media (max-width: 760px) {
+  .hero-visual > .floating-sticker {
+    display: none !important;
+  }
+}
