@@ -20,16 +20,31 @@
  const list=document.querySelector('#video-diaries-list');
  if(list){
    loadJson('videos/diaries/manifest.json').then(items=>{
-     if(!items.length){list.innerHTML='<p class="video-empty">Видео-дневники появятся здесь после добавления публикаций в список.</p>';return;}
+     const valid=items.filter(item=>(item.type==='vk'&&typeof item.embed==='string'&&/^https:\/\/vk\.ru\/video_ext\.php\?/.test(item.embed))||typeof item.file==='string');
+     if(!valid.length){list.innerHTML='<p class="video-empty">Видео-дневники появятся здесь после добавления публикаций в список.</p>';return;}
+     const groups=new Map();
+     valid.forEach(item=>{
+       const isFinal=/финальн(ый|ого) клип/i.test(item.title||'')||/финальн(ый|ого) клип/i.test(item.shift||'');
+       const key=isFinal?'Финальные клипы':(item.shift||'Телекей КЭМП');
+       if(!groups.has(key))groups.set(key,[]);
+       groups.get(key).push(item);
+     });
      list.replaceChildren();
-     items.forEach(item=>{
-       const isVk=item.type==='vk'&&typeof item.embed==='string'&&/^https:\/\/vk\.ru\/video_ext\.php\?/.test(item.embed);
-       if(!isVk&&!item.file)return;
-       const card=document.createElement('article');card.className='diary-video-card';
-       const title=document.createElement('h3');title.textContent=item.title||'Видео-дневник';
-       const meta=document.createElement('p');meta.className='diary-video-meta';meta.textContent=item.shift||'Телекей КЭМП';
-       const player=isVk?makeVkPlayer(item.embed,title.textContent):makePlayer(item.file,item.poster||'','diary-video-player');
-       card.append(title,meta,player);list.append(card);
+     groups.forEach((groupItems,groupName)=>{
+       const section=document.createElement('section');section.className='diary-video-group';
+       const heading=document.createElement('div');heading.className='diary-video-group-heading';
+       const title=document.createElement('h3');title.textContent=groupName;
+       const count=document.createElement('span');count.textContent=groupItems.length+' '+(groupItems.length===1?'видео':groupItems.length<5?'видео':'видео');
+       heading.append(title,count);
+       const grid=document.createElement('div');grid.className='diary-video-grid';
+       groupItems.forEach(item=>{
+         const card=document.createElement('article');card.className='diary-video-card';
+         const cardTitle=document.createElement('h4');cardTitle.textContent=item.title||'Видео-дневник';
+         const meta=document.createElement('p');meta.className='diary-video-meta';meta.textContent=item.type==='vk'?'VK Видео · встроенный плеер':'Видео-дневник · Телекей КЭМП';
+         const player=item.type==='vk'?makeVkPlayer(item.embed,cardTitle.textContent):makePlayer(item.file,item.poster||'','diary-video-player');
+         card.append(cardTitle,meta,player);grid.append(card);
+       });
+       section.append(heading,grid);list.append(section);
      });
    });
  }
