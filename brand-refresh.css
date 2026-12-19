@@ -149,3 +149,16 @@ input,select,textarea{font:inherit;max-width:100%}
 .faq-list details p+p{margin-top:10px}
 .faq-list details a{display:inline-block;margin-top:6px}
 @media(max-width:600px){.faq-list summary{padding-right:34px}.parent-detail .note-box{line-height:1.65}}
+
+
+/* Site-wide navigation: every section is reachable from the header and footer. */
+.main-nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--brand-orange);text-decoration-thickness:2px;text-underline-offset:7px}
+.footer-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;width:100%;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
+.footer-nav a{color:#fff;font-size:10px;font-weight:700;opacity:.82}
+.footer-nav a:hover{color:var(--brand-green-light);opacity:1}
+.not-found-nav{width:min(760px,100%);margin:48px auto 0}
+.not-found-nav h2{font:600 clamp(20px,3vw,28px) "Montserrat Alternates",sans-serif;color:var(--brand-purple);margin:0 0 18px}
+.not-found-nav>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.not-found-nav a{display:inline-flex;padding:11px 16px;border:1px solid var(--line);border-radius:24px;color:var(--brand-purple);font-size:12px;font-weight:800;background:#fff}
+.not-found-nav a:hover{background:var(--brand-purple);color:#fff}
+@media(max-width:760px){.footer-nav{gap:10px 16px}.footer-nav a{font-size:11px}.not-found-nav{margin-top:36px}}
