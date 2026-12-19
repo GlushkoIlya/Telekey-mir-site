@@ -41,7 +41,7 @@ h1,h2,h3,.brand-name,.ticker span,.shift-card h3,.contact-section h2,.inner-hero
 .soft-card-grid.three{grid-template-columns:repeat(3,1fr)}
 .soft-card-grid.two{grid-template-columns:repeat(2,1fr)}
 .soft-card{padding:28px;border-radius:32px;min-height:205px;position:relative;overflow:hidden}
-.soft-card:after{content:"✳";position:absolute;right:14px;bottom:-30px;font-size:100px;opacity:.12}
+.soft-card:after{content:"✳︎";position:absolute;right:14px;bottom:-30px;font-size:100px;opacity:.12}
 .soft-card>span{font:800 22px "Montserrat Alternates";color:#6c43a2}
 .soft-card h3{font-size:19px;margin:18px 0 8px;color:#30204f}
 .soft-card p{font-size:12px;line-height:1.8;color:#5f536f;max-width:330px}

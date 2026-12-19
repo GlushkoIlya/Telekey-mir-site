@@ -171,7 +171,7 @@ h1,h2,h3,.brand-name,.ticker span,.shift-card h3,.contact-section h2{font-family
 .hero-photo-wrap{box-shadow:12px 16px 0 #a8df72!important}
 .ticker{background-image:radial-gradient(#6c43a225 1px,transparent 1px);background-size:16px 16px}
 .about-section,.places-section{position:relative}
-.about-section:after,.places-section:after{content:"✳  ✧  ✳";position:absolute;right:4%;top:38px;color:#6c43a226;font-size:28px;letter-spacing:18px;pointer-events:none}
+.about-section:after,.places-section:after{content:"✳︎  ✧︎  ✳︎";position:absolute;right:4%;top:38px;color:#6c43a226;font-size:28px;letter-spacing:18px;pointer-events:none}
 .hero:before{border-style:dashed}
 .hero:after{border-radius:50%}
 
