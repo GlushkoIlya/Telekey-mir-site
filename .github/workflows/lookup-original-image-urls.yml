@@ -1,0 +1,34 @@
+name: Look up original media URLs
+on:
+  push:
+    branches:
+      - lookup-original-image-urls
+    paths:
+      - '.github/workflows/lookup-original-image-urls.yml'
+      - 'tools/lookup_original_image_urls.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: lookup-original-image-urls
+      - name: Download original image archive
+        uses: actions/download-artifact@v4
+        with:
+          name: telekey-original-site-images
+          path: archive
+          repository: ${{ github.repository }}
+          run-id: 50527655369
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Print exact source URLs
+        run: python tools/lookup_original_image_urls.py | tee lookup-results.txt
+      - name: Save lookup results
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-image-url-lookup
+          path: lookup-results.txt
+          retention-days: 14
