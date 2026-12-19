@@ -4,6 +4,7 @@ on:
     branches:
       - main
       - import-curated-archive-media
+      - import-curated-archive-media-v2
     paths:
       - '.github/workflows/import-curated-archive-media.yml'
       - 'tools/import_curated_archive_media.py'
@@ -17,7 +18,7 @@ jobs:
       - name: Checkout branch
         uses: actions/checkout@v4
         with:
-          ref: import-curated-archive-media
+          ref: ${{ github.ref_name }}
       - name: Download completed image archive
         uses: actions/download-artifact@v4
         with:
