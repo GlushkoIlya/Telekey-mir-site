@@ -80,12 +80,14 @@ def main():
 <figure><img src="photos/team/archive-team-counselors.jpg" alt="Команда организаторов лагеря" loading="lazy"><figcaption>Команда организаторов</figcaption></figure>
 <figure><img src="photos/team/archive-team-activity.jpg" alt="Командная работа и общение на смене" loading="lazy"><figcaption>Жизнь команды</figcaption></figure>
 </div>'''
-    s=replace_once(s,r'<div class="place-feature">.*?</div><div class="team-photo-wall">.*?</div>',team,"team photo area")
+    if '<div class="team-photo-wall team-photo-wall-curated">' not in s:
+        s=replace_once(s,r'<div class="place-feature">.*?</div><div class="team-photo-wall">.*?</div>',team,"team photo area")
     p.write_text(s,encoding="utf-8")
 
     # Places page: replace oversized hero image and masonry block with one horizontal snap carousel.
     p=a.repo/"places.html"; s=p.read_text(encoding="utf-8")
-    s=replace_once(s,r'<div class="place-feature">.*?</div></div>', '', "places oversized feature")
+    if '<div class="place-feature">' in s:
+        s=replace_once(s,r'<div class="place-feature">.*?</div></div>', '', "places oversized feature")
     carousel='''<div class="places-archive-block places-carousel-block">
   <div class="gallery-section-heading"><div><span class="section-kicker">ФОТОАРХИВ ПЛОЩАДКИ · 2025</span><h2 class="section-title">Пространство<br><em>для жизни.</em></h2></div><p>Архивные снимки инфраструктуры и территории из официального фотоархива летней смены 2025 года. Они помогают представить формат площадки, но не подтверждают условия сезона 2027.</p></div>
   <div class="places-carousel-controls"><button type="button" data-carousel-prev aria-label="Предыдущие фотографии">←</button><span>ЛИСТАЙТЕ ФОТОГРАФИИ</span><button type="button" data-carousel-next aria-label="Следующие фотографии">→</button></div>
@@ -99,7 +101,9 @@ def main():
   </div>
   <p class="fine-print">Фотографии помогают представить формат площадки. Конкретные условия проживания и инфраструктуру каждой смены уточняйте в её описании у организаторов.</p>
 </div>'''
-    s=replace_once(s,r'<div class="places-archive-block">.*?</div><p class="fine-print">Адреса и условия проживания',carousel+'<p class="fine-print">Адреса и условия проживания',"places archive gallery")
+    if 'places-carousel-block' not in s:
+        s=replace_once(s,r'<div class="places-archive-block">.*?</div><p class="fine-print">Адреса и условия проживания',carousel+'<p class="fine-print">Адреса и условия проживания',"places archive gallery")
+    s=s.replace('</div>\\n<div class="soft-card-grid three">','<div class="soft-card-grid three">',1)
     p.write_text(s,encoding="utf-8")
 
     # Use the original brand wordmark on a small light tile in dark footers on every page.
@@ -145,7 +149,7 @@ def main():
 """
     (a.repo/"photo-carousel.js").write_text(js,encoding="utf-8")
     p=a.repo/"places.html"; s=p.read_text(encoding="utf-8")
-    s=s.replace('</body>','<script src="photo-carousel.js"></script>\n</body>')
+    s=s.replace('</body>','<script src="photo-carousel.js"></script>\\n</body>')
     p.write_text(s,encoding="utf-8")
     print("UPDATED index.html, team.html, places.html, all footer logos, CSS and carousel JS")
 if __name__=="__main__": main()
@@ -153,3 +157,5 @@ if __name__=="__main__": main()
 # Refresh import workflow trigger.
 
 # Re-run importer after correcting markup boundaries.
+
+# Idempotent importer rerun to repair already-imported page markup.
