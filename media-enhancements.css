@@ -515,3 +515,42 @@
     display: none !important;
   }
 }
+
+
+/* Automatic photo carousels for the winter and summer shift cards. */
+.offer-feature > .offer-photo { position:relative; min-width:0; overflow:hidden; }
+.shift-photo-carousel { position:relative; width:100%; height:100%; min-height:300px; overflow:hidden; background:#211b2b; cursor:zoom-in; isolation:isolate; }
+.shift-carousel-track { position:absolute; inset:0; }
+.shift-carousel-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.025); transition:opacity .75s ease,transform 5s ease; pointer-events:none; }
+.shift-carousel-image.is-active { opacity:1; transform:scale(1); }
+.shift-carousel-open { position:absolute; z-index:2; right:16px; bottom:16px; display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:0 14px; border:1px solid #ffffff80; border-radius:30px; background:#211b2bd9; color:#fff; font:700 11px/1 Manrope,sans-serif; cursor:pointer; backdrop-filter:blur(8px); }
+.shift-carousel-open span:first-child { font-size:17px; line-height:1; }
+.shift-carousel-dots { position:absolute; z-index:2; left:16px; right:170px; bottom:31px; display:flex; gap:5px; pointer-events:none; }
+.shift-carousel-dots span { height:3px; flex:1 1 0; border-radius:5px; background:#ffffff70; }
+.shift-carousel-dots span.is-active { background:#fff; }
+.shift-gallery-viewer { position:fixed; inset:0; z-index:1200; display:none; align-items:center; justify-content:center; padding:64px 76px 54px; background:rgba(13,9,20,.97); color:#fff; }
+.shift-gallery-viewer.is-open { display:flex; }
+.shift-gallery-viewer figure { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; width:100%; height:100%; margin:0; }
+.shift-gallery-viewer figure img { display:block; max-width:100%; max-height:calc(100vh - 130px); width:auto; height:auto; object-fit:contain; border-radius:8px; }
+.shift-gallery-viewer figcaption { max-width:80vw; color:#ffffffc9; font:500 12px/1.4 Manrope,sans-serif; text-align:center; }
+.shift-gallery-viewer button { position:absolute; z-index:2; display:grid; place-items:center; width:48px; height:48px; padding:0; border:1px solid #ffffff50; border-radius:50%; background:#ffffff16; color:#fff; font:400 34px/1 Arial,sans-serif; cursor:pointer; }
+.shift-gallery-viewer button:focus-visible,.shift-carousel-open:focus-visible { outline:3px solid #c8ff72; outline-offset:3px; }
+.shift-gallery-viewer .shift-viewer-close { top:18px; right:20px; font-size:30px; }
+.shift-gallery-viewer .shift-viewer-prev { left:18px; top:50%; transform:translateY(-50%); }
+.shift-gallery-viewer .shift-viewer-next { right:18px; top:50%; transform:translateY(-50%); }
+.shift-viewer-count { position:absolute; bottom:17px; left:0; right:0; color:#ffffffb8; font:600 12px/1 Manrope,sans-serif; text-align:center; }
+body.shift-viewer-open { overflow:hidden; }
+@media(max-width:760px) {
+ .shift-photo-carousel { min-height:230px; }
+ .shift-carousel-open { right:10px; bottom:10px; min-height:40px; padding:0 12px; font-size:10px; }
+ .shift-carousel-dots { left:10px; right:140px; bottom:28px; gap:3px; }
+ .shift-gallery-viewer { padding:58px 8px 58px; }
+ .shift-gallery-viewer figure img { max-width:100%; max-height:calc(100vh - 150px); }
+ .shift-gallery-viewer .shift-viewer-prev { left:8px; }
+ .shift-gallery-viewer .shift-viewer-next { right:8px; }
+ .shift-gallery-viewer button { width:40px; height:40px; font-size:28px; background:#17111fbb; }
+ .shift-gallery-viewer .shift-viewer-close { top:10px; right:10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .shift-carousel-image { transition:none; }
+}
