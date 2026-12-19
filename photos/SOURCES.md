@@ -28,6 +28,8 @@
 | `photos/places/taininskaya-veranda.jpg`, `taininskaya-lodge.jpg` | [Официальный сайт «Тайнинской слободы»](https://tayninskaya-sloboda.ru/) |
 | `photos/places/timurovets-main-building.jpg`, `timurovets-grounds.jpg` | [Официальный сайт лагеря «Тимуровец» — ФорУс](https://www.forus-nsk.ru/lagerya/timurovets/) |
 | `photos/places/archive-summer-2025-*.jpg/png` | [Официальный архив Телекей, лето 2025](https://telekeymir.ru/camp_summer2025); исторические кадры, не подтверждение условий 2027 года |
+| Дополнительные фотографии Тайнинской слободы в карусели | Каталог туроператора «Алеан», [карточка базы отдыха](https://www.alean.ru/hotels/rossiya/altayskiy_kray/krasnogorskiy_rayon/novozykovo/tajninskaya_sloboda_baza_otdyha/) |
+| Дополнительные фотографии «Тимуровца» в карусели | Официальный фотораздел сайта «ФорУс», файлы DSC03175_1_11zon.jpg — DSC03259_10_11zon.jpg: [страница лагеря](https://www.forus-nsk.ru/lagerya/timurovets/) и [фотоархив](https://www.forus-nsk.ru/o-centre/dokumenty/) |
 
 ## Важные оговорки
 
