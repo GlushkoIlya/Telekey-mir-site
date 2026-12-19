@@ -27,7 +27,8 @@
         activate(tabs[next].dataset.baseTarget);
       });
     });
-    const initial = tabs.find((tab) => tab.classList.contains('is-active')) || tabs[0];
+    const requested = location.hash.startsWith('#base-') ? location.hash.slice(6) : '';
+    const initial = tabs.find((tab) => tab.dataset.baseTarget === requested) || tabs.find((tab) => tab.classList.contains('is-active')) || tabs[0];
     if (initial) activate(initial.dataset.baseTarget);
   });
 })();
