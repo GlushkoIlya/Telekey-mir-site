@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = [ROOT / name for name in (
     "index.html", "about.html", "places.html", "offers.html", "team.html",
-    "gallery.html", "parents.html", "faq.html", "contacts.html"
+    "gallery.html", "projects.html", "parents.html", "faq.html", "contacts.html"
 )]
 RASTER = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 errors = []
@@ -49,12 +49,14 @@ for folder in (ROOT / "photos", ROOT / "logo"):
                 width, height = im.size
                 if (ROOT / "photos") in path.parents and (width < 400 or height < 250):
                     errors.append(f"Image is too small for site use ({width}x{height}): {path.relative_to(ROOT)}")
-                if path.parts[1] == "photos":
+                if (ROOT / "photos") in path.parents:
                     rgba = im.convert("RGBA")
                     alpha = rgba.getchannel("A")
                     if alpha.getextrema()[1] < 8:
                         errors.append(f"Photo is fully transparent: {path.relative_to(ROOT)}")
-                    sample = rgba.convert("RGB").resize((64, 64))
+                    background = Image.new("RGB", rgba.size, (255, 255, 255))
+                    background.paste(rgba, mask=alpha)
+                    sample = background.resize((64, 64))
                     pixels = list(sample.getdata())
                     near_black = sum(1 for r, g, b in pixels if max(r, g, b) < 5) / len(pixels)
                     mean = sum(ImageStat.Stat(sample).mean) / 3
