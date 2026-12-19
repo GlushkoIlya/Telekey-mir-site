@@ -1,1 +1,268 @@
 .media-lightbox{position:fixed;inset:0;z-index:1000;background:rgba(24,13,38,.94);display:none;align-items:center;justify-content:center;padding:5vh 8vw;color:#fff}.media-lightbox.open{display:flex}.media-lightbox img{max-width:min(100%,1100px);max-height:82vh;object-fit:contain;border-radius:16px;box-shadow:0 20px 80px #0008}.media-lightbox button{position:absolute;border:0;background:#fff;color:#583786;width:44px;height:44px;border-radius:50%;font-size:30px;line-height:1;cursor:pointer}.media-lightbox .media-close{top:22px;right:22px}.media-lightbox .media-prev{left:22px}.media-lightbox .media-next{right:22px}.media-lightbox .media-caption{position:absolute;bottom:12px;left:10%;right:10%;text-align:center;font-size:13px;color:#fff}@media(max-width:600px){.media-lightbox{padding:5vh 3vw}.media-lightbox .media-prev{left:8px}.media-lightbox .media-next{right:8px}.media-lightbox button{width:38px;height:38px}}
+
+/* Responsive brand stickers and photo labels.
+   Keep their content inside the artwork at narrow widths and increased text scale. */
+.hero-visual .floating-sticker {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(7px, 1.2vw, 11px);
+  gap: 2px;
+  text-align: center;
+  overflow: visible;
+}
+
+.hero-visual .floating-sticker small {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(7px, .72vw + 5px, 9px) !important;
+  line-height: 1.22 !important;
+  letter-spacing: .025em !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-wrap: balance;
+}
+
+.hero-visual .sticker-top > span {
+  flex: 0 0 auto;
+  font-size: clamp(19px, 2.2vw, 26px) !important;
+  line-height: 1 !important;
+}
+
+.hero-visual .sticker-bottom > strong {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(17px, 1.8vw, 21px) !important;
+  line-height: 1.05 !important;
+}
+
+.hero-photo-wrap .photo-label {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 20px);
+  width: max-content;
+  padding: 8px 11px;
+  font-size: clamp(8px, .55vw + 7px, 11px) !important;
+  line-height: 1.3 !important;
+  letter-spacing: .055em !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.hero-photo-wrap .photo-label > span {
+  flex: 0 0 auto;
+  font-size: 14px !important;
+  line-height: 1 !important;
+}
+
+.image-stamp {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: min(88%, 340px);
+  padding: clamp(10px, 2vw, 18px) clamp(12px, 2.5vw, 21px);
+  font-size: clamp(9px, .55vw + 8px, 11px) !important;
+  line-height: 1.4 !important;
+  letter-spacing: .045em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.image-stamp > span {
+  display: inline-block;
+  font-size: clamp(15px, 2vw, 22px) !important;
+  margin-left: 5px;
+}
+
+.places-caption {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: clamp(12px, 2vw, 18px) clamp(14px, 3vw, 24px);
+  font-size: clamp(8px, .45vw + 7px, 10px) !important;
+  line-height: 1.35 !important;
+  letter-spacing: .08em;
+}
+
+.places-caption > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.photo-story-tag {
+  box-sizing: border-box;
+  max-width: calc(100% - 36px);
+  padding: 10px 15px;
+  font-size: clamp(9px, .55vw + 8px, 12px) !important;
+  line-height: 1.35 !important;
+  letter-spacing: .055em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-wrap: balance;
+}
+
+.offer-illustration {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.05;
+}
+
+.hand-note,
+.art-caption,
+.art-caption *,
+.note-box {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .hero-visual {
+    min-width: 0;
+  }
+
+  .hero-visual .sticker-top {
+    width: clamp(76px, 22vw, 90px) !important;
+    height: auto !important;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    top: -2px;
+    right: 8px;
+    transform: rotate(7deg);
+    padding: 7px;
+  }
+
+  .hero-visual .sticker-bottom {
+    width: clamp(70px, 20vw, 82px) !important;
+    height: auto !important;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    bottom: 20px;
+    left: 12px;
+    transform: rotate(-7deg);
+    padding: 6px;
+  }
+
+  .hero-visual .floating-sticker small {
+    font-size: clamp(7px, 2.05vw, 8.5px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: .015em !important;
+  }
+
+  .hero-visual .sticker-top > span {
+    font-size: clamp(18px, 5vw, 22px) !important;
+  }
+
+  .hero-visual .sticker-bottom > strong {
+    font-size: clamp(16px, 4.5vw, 19px) !important;
+  }
+
+  .hero-photo-wrap .photo-label {
+    left: 8px;
+    bottom: 8px;
+    max-width: calc(100% - 16px);
+    padding: 7px 9px;
+    gap: 5px;
+    font-size: clamp(8px, 2.2vw, 10px) !important;
+  }
+
+  .image-stamp {
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    padding: 10px 12px;
+    font-size: clamp(8px, 2.25vw, 10px) !important;
+  }
+
+  .places-caption {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    font-size: 9px !important;
+  }
+
+  .photo-story-tag {
+    top: 14px;
+    right: 16px;
+    left: 16px;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin-inline: auto;
+    padding: 9px 12px;
+    font-size: clamp(9px, 2.5vw, 11px) !important;
+    transform: rotate(1deg);
+  }
+
+  .photo-story {
+    padding-top: 78px;
+  }
+
+  .photo-story-grid,
+  .gallery-mosaic,
+  .team-photo-wall,
+  .offer-photo-strip {
+    min-width: 0;
+  }
+
+  .photo-story-grid > *,
+  .gallery-mosaic > *,
+  .team-photo-wall > *,
+  .offer-photo-strip > * {
+    min-width: 0;
+  }
+
+  .media-video-feature,
+  .trust-foot,
+  .place-photo-note {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-visual .sticker-top {
+    right: 4px;
+  }
+
+  .hero-visual .sticker-bottom {
+    left: 8px;
+  }
+
+  .hero-photo-wrap .photo-label {
+    font-size: 8px !important;
+    letter-spacing: .025em !important;
+  }
+
+  .places-caption {
+    font-size: 8px !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 900px) {
+  .hero-visual .floating-sticker {
+    transform: none;
+  }
+
+  .hero-visual .sticker-top {
+    top: 4px;
+    right: 4px;
+  }
+
+  .hero-visual .sticker-bottom {
+    bottom: 8px;
+    left: 8px;
+  }
+}
