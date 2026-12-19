@@ -557,3 +557,102 @@ button, a { -webkit-tap-highlight-color: rgba(235, 119, 34, .16); }
 .site-footer{align-items:center}
 @media(max-width:900px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.base-explorer-panel,.home-base-explorer .base-explorer-panel{grid-template-columns:1fr}.base-explorer-heading{grid-template-columns:1fr;gap:8px}.offer-feature{grid-template-columns:minmax(200px,.7fr) minmax(0,1.3fr)}.offer-feature>.offer-photo{top:86px}}
 @media(max-width:640px){.team-photo-row{grid-template-columns:1fr 1fr}.team-photo-row img:last-child{grid-column:1/-1;max-width:100%;aspect-ratio:16/9}.team-lighthouse-decoration{display:none}.team-lighthouse-note{align-items:flex-start;padding:13px}.team-lighthouse-note img{width:46px;height:60px}.photo-band-balanced{grid-template-columns:1fr;gap:20px;padding:30px 7%}.photo-band-balanced>img{aspect-ratio:16/10;max-height:none}.places-intro-cards{grid-template-columns:1fr;gap:10px}.base-explorer{padding:16px;border-radius:20px}.base-explorer-tabs{gap:7px}.base-explorer-tabs button{min-height:38px;padding:0 12px;font-size:11px}.base-explorer-panel{grid-template-columns:1fr;gap:16px}.base-explorer-media{gap:8px}.base-explorer-media img{border-radius:12px}.home-base-explorer .base-explorer-copy{padding:8px 6px 14px}.projects-grid,.projects-teaser-grid{grid-template-columns:1fr}.project-card-brand{min-height:150px}.project-card-copy{padding:20px}.offer-feature{grid-template-columns:1fr}.offer-feature>.offer-photo{position:relative;top:auto;max-height:none}.offer-feature .shift-photo-carousel{aspect-ratio:16/10}.offer-feature .offer-copy{padding:20px}.offer-photo-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.site-footer{flex-wrap:wrap;justify-content:center;text-align:center}.footer-brand{width:100%;justify-content:center}}
+
+
+/* 2026 visual refinement: consistent, content-sized media frames and compact sections. */
+.life-section{
+  min-height:min(100svh,900px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:stretch;
+}
+.life-image{position:relative;align-self:stretch;width:100%;height:auto;min-height:0;aspect-ratio:auto;overflow:hidden}
+.life-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.life-copy{display:flex;flex-direction:column;justify-content:center;align-self:stretch;min-width:0;padding:clamp(38px,5vw,76px) clamp(28px,5vw,76px)}
+.life-copy>p{max-width:620px}
+.life-copy .day-list{width:100%;max-width:620px}
+.life-copy .schedule-note{display:block;max-width:620px;margin-top:18px}
+@media(max-width:760px){
+  .life-section{grid-template-columns:1fr;min-height:0}
+  .life-image{height:auto;min-height:0;aspect-ratio:16/10}
+  .life-image img{position:absolute;inset:0}
+  .life-copy{padding:42px 7% 48px}
+}
+
+/* Homepage: three real venue cards in a horizontal, touch-friendly carousel. */
+.home-base-carousel{margin:clamp(30px,4vw,54px) 0 0;padding:clamp(18px,2.6vw,28px);border-radius:26px;background:#f5f0f9}
+.home-base-carousel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;color:#765d94;font-size:10px;font-weight:800;letter-spacing:.14em}
+.home-base-carousel-controls{display:flex;gap:8px}
+.home-base-carousel-controls button{width:38px;height:38px;border:1px solid rgba(88,55,134,.18);border-radius:50%;background:#fff;color:#583786;font-size:18px;cursor:pointer}
+.home-base-carousel-controls button:hover{background:#583786;color:#fff}
+.home-base-carousel-track{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:0 0 8px}
+.home-base-card{flex:0 0 min(360px,82vw);min-width:0;overflow:hidden;scroll-snap-align:start;border:1px solid rgba(88,55,134,.12);border-radius:20px;background:#fff;box-shadow:0 10px 26px rgba(44,26,67,.06)}
+.home-base-card>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center}
+.home-base-card>div{padding:18px 20px 20px}
+.home-base-card>div>span{color:#8b6bb0;font-size:9px;font-weight:800;letter-spacing:.12em}
+.home-base-card h3{margin:8px 0;color:#583786;font:800 21px/1.2 "Montserrat Alternates",sans-serif}
+.home-base-card p{min-height:44px;margin:0 0 12px;color:#71647e;font-size:12px;line-height:1.7}
+.home-base-card a{color:#583786;font-size:11px;font-weight:800;text-decoration:none}
+.home-base-carousel-note{margin:12px 0 0;color:#82778c;font-size:10px;line-height:1.6}
+@media(max-width:700px){.home-base-carousel{margin-top:30px;padding:14px}.home-base-card{flex-basis:84vw}.home-base-card p{min-height:0}}
+
+/* Images keep their natural proportions; the visual frame never outgrows the photo. */
+.photo-band-balanced{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,60px);height:auto;min-height:0;padding:clamp(28px,5vw,64px) clamp(20px,7vw,100px);margin:0 0 64px;border-radius:0;background:#f3eef8}
+.photo-band-balanced>img{position:static;display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:22px;background:transparent}
+.photo-band-balanced:after{display:none}
+.photo-band-balanced>div{position:static;max-width:560px;padding:0;transform:none;color:#583786}
+.photo-band-balanced>div h2{margin:12px 0 18px}
+.photo-band-balanced>div p{max-width:470px;color:#71647e;line-height:1.8}
+@media(max-width:760px){.photo-band-balanced{grid-template-columns:1fr;gap:22px;padding:32px 7%;margin-bottom:42px}.photo-band-balanced>img{width:100%;max-height:360px;object-fit:contain}.photo-band-balanced>div{padding:0}}
+
+/* Shift cards: concise summaries first, full programme inside native disclosures. */
+.offer-feature{grid-template-columns:minmax(210px,270px) minmax(0,1fr);gap:0;align-items:start;margin:18px 0;border-radius:22px}
+.offer-feature>.offer-photo{position:relative;top:auto;align-self:start;width:100%;height:auto;max-height:none;min-height:0;overflow:hidden;border-radius:18px;margin:18px 0 18px 18px}
+.offer-feature .shift-photo-carousel{width:100%;height:auto;min-height:0;aspect-ratio:4/3;border-radius:14px}
+.offer-feature .shift-carousel-track{position:absolute;inset:0;width:100%;height:100%}
+.offer-feature .shift-carousel-image{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.offer-feature .offer-copy{grid-column:2;grid-row:1;min-width:0;padding:clamp(20px,2.6vw,32px)}
+.offer-feature .offer-copy>p{margin:8px 0;font-size:12px;line-height:1.75}
+.offer-feature .offer-copy>h2{margin:9px 0 12px;font-size:clamp(23px,2.6vw,32px)}
+.offer-feature .offer-details{margin:14px 0 16px;border-top:1px solid rgba(88,55,134,.15);border-bottom:1px solid rgba(88,55,134,.15)}
+.offer-feature .offer-details>summary{padding:13px 2px;color:#583786;font-size:12px;font-weight:800;cursor:pointer;list-style:none}
+.offer-feature .offer-details>summary::-webkit-details-marker{display:none}
+.offer-feature .offer-details>summary:after{content:"+";float:right;font-size:19px;line-height:1}
+.offer-feature .offer-details[open]>summary:after{content:"−"}
+.offer-feature .offer-details-content{padding:0 2px 14px}
+.offer-feature .offer-details-content h3{margin:16px 0 7px;font-size:15px;color:#583786}
+.offer-feature .offer-details-content p,.offer-feature .offer-details-content li{font-size:11px;line-height:1.75}
+.offer-feature .offer-details-content ul{padding-left:18px}
+.offer-feature .offer-price{margin:10px 0;font-size:20px}
+.offer-feature.day{grid-template-columns:minmax(0,1fr)}
+.offer-feature.day>.offer-photo{display:none}
+.offer-feature.day .offer-copy{grid-column:1}
+@media(max-width:760px){
+ .offer-feature{grid-template-columns:1fr;gap:0}
+ .offer-feature>.offer-photo{width:auto;margin:14px 14px 0;max-width:none}
+ .offer-feature .shift-photo-carousel{aspect-ratio:16/9}
+ .offer-feature .offer-copy{grid-column:1;grid-row:auto;padding:18px}
+}
+
+/* A regular grid replaces the uneven catalogue-photo strip. */
+.offer-photo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(145px,17vw,220px);gap:14px;margin:22px 0 28px;align-items:stretch}
+.offer-photo-strip img{display:block;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;object-fit:cover;object-position:center;border-radius:16px;background:#eee8f4}
+@media(max-width:700px){.offer-photo-strip{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(125px,38vw,190px);gap:9px}}
+
+/* The homepage team preview intentionally shows three relevant team groups only. */
+.team-photo-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.team-photo-row img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:18px}
+.team-lighthouse-decoration{max-width:116px;max-height:116px;width:auto;height:auto;object-fit:contain}
+@media(max-width:600px){.team-photo-row{grid-template-columns:1fr 1fr;gap:10px}.team-photo-row img:last-child{grid-column:1/-1;max-width:calc(50% - 5px);justify-self:center}}
+
+/* A balanced, gap-free gallery mosaic. */
+.archive-gallery-mosaic{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,18vw,240px);align-items:stretch;gap:14px}
+.archive-gallery-mosaic img,.archive-gallery-mosaic img:first-child{display:block;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;object-fit:cover;transform:none}
+.archive-gallery-mosaic img:nth-child(2){transform:none}
+@media(max-width:760px){.archive-gallery-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(130px,38vw,190px);gap:9px}}
+
+/* Project cards have equal rhythm while keeping original logos uncropped. */
+.projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.project-card-brand{min-height:160px}
+.project-card-brand img{max-width:100%;max-height:130px;object-fit:contain}
+@media(max-width:900px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.projects-grid{grid-template-columns:1fr}}
