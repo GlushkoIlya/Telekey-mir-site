@@ -242,3 +242,9 @@ img.image-unavailable{visibility:hidden}
 .diary-video-card h4{margin:0 0 7px;color:var(--brand-purple);font:800 17px/1.35 "Montserrat Alternates",sans-serif}
 .diary-video-meta{font-size:12px}
 @media(max-width:700px){.diary-video-group{margin:28px 0 36px}.diary-video-group-heading{align-items:flex-start}.diary-video-group-heading h3{font-size:20px}}
+
+/* Reliable, immediately visible media gallery content and direct VK fallback links. */
+.video-diaries-static{display:block}
+.diary-video-open{display:inline-block;margin-top:12px;color:var(--brand-purple);font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.diary-video-card .diary-video-embed{min-height:0}
+.gallery-mosaic img{display:block;min-width:0;min-height:180px;object-fit:cover;background:#eee8f4}
