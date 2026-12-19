@@ -85,7 +85,7 @@ def main():
 
     # Places page: replace oversized hero image and masonry block with one horizontal snap carousel.
     p=a.repo/"places.html"; s=p.read_text(encoding="utf-8")
-    s=replace_once(s,r'<div class="place-feature">.*?</div>', '', "places oversized feature")
+    s=replace_once(s,r'<div class="place-feature">.*?</div></div>', '', "places oversized feature")
     carousel='''<div class="places-archive-block places-carousel-block">
   <div class="gallery-section-heading"><div><span class="section-kicker">ФОТОАРХИВ ПЛОЩАДКИ · 2025</span><h2 class="section-title">Пространство<br><em>для жизни.</em></h2></div><p>Архивные снимки инфраструктуры и территории из официального фотоархива летней смены 2025 года. Они помогают представить формат площадки, но не подтверждают условия сезона 2027.</p></div>
   <div class="places-carousel-controls"><button type="button" data-carousel-prev aria-label="Предыдущие фотографии">←</button><span>ЛИСТАЙТЕ ФОТОГРАФИИ</span><button type="button" data-carousel-next aria-label="Следующие фотографии">→</button></div>
@@ -145,9 +145,11 @@ def main():
 """
     (a.repo/"photo-carousel.js").write_text(js,encoding="utf-8")
     p=a.repo/"places.html"; s=p.read_text(encoding="utf-8")
-    s=s.replace('</body>','<script src="photo-carousel.js"></script>\\n</body>')
+    s=s.replace('</body>','<script src="photo-carousel.js"></script>\n</body>')
     p.write_text(s,encoding="utf-8")
     print("UPDATED index.html, team.html, places.html, all footer logos, CSS and carousel JS")
 if __name__=="__main__": main()
 
 # Refresh import workflow trigger.
+
+# Re-run importer after correcting markup boundaries.
