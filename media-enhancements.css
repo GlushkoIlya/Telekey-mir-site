@@ -655,3 +655,32 @@ body.shift-viewer-open { overflow:hidden; }
  .team-department-media{padding:10px}
  .team-department-media-pair{gap:8px;padding:8px}
 }
+
+
+/* Homepage team strip: preserve each source photograph's full aspect ratio.
+   The original styles.css fixed these images to 235px and cropped them with cover. */
+.team-section .team-photo-row{
+  align-items:start!important;
+}
+.team-section .team-photo-row img{
+  display:block;
+  box-sizing:border-box;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:10px;
+  background:#fff!important;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:12px;
+  filter:none!important;
+}
+@media(max-width:760px){
+  .team-section .team-photo-row img{
+    padding:7px;
+    border-radius:10px;
+  }
+}
