@@ -717,3 +717,10 @@ button, a { -webkit-tap-highlight-color: rgba(235, 119, 34, .16); }
 .projects-teaser-grid .project-teaser span{font-size:15px;white-space:normal;}
 .projects-teaser-grid .project-teaser p{margin:0;color:#51465f;font-size:12px;line-height:1.7;}
 @media(max-width:760px){.projects-teaser-grid{grid-template-columns:1fr;}.projects-teaser-grid .project-teaser{min-height:0;}}
+
+/* A wide landscape viewport for shift imagery; the photo is the visual lead. */
+.offer-feature>.offer-photo,.offer-feature>.offer-photo>.shift-photo-carousel,.offer-feature>.offer-photo>img{aspect-ratio:16/10!important;}
+/* Center the heading and let the photo archive occupy the full content width. */
+.inner-section>.photo-story-head{width:min(100%,1120px);margin:46px auto 22px;text-align:center;}
+.inner-section>.photo-story-head h2{max-width:900px;margin:10px auto 12px;color:#43286d;font:800 clamp(25px,3.2vw,38px)/1.2 "Montserrat Alternates",sans-serif;}
+.inner-section>.photo-story-head p{max-width:720px;margin:0 auto;color:#51465f;font-size:14px;line-height:1.75;}
