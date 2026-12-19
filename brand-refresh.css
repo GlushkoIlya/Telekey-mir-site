@@ -142,3 +142,10 @@ input,select,textarea{font:inherit;max-width:100%}
 .trust-foot p{max-width:720px}
 @media(max-width:980px){.trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.trust-grid{grid-template-columns:1fr;gap:12px}.trust-card{min-height:0;padding:22px}.trust-foot{align-items:flex-start;flex-direction:column;padding:20px}.trust-foot .button{width:100%;justify-content:center;text-align:center}}
+
+/* Parent guide additions */
+.parent-detail a,.faq-list a{color:var(--brand-purple);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.parent-detail a:hover,.faq-list a:hover{color:#43286d}
+.faq-list details p+p{margin-top:10px}
+.faq-list details a{display:inline-block;margin-top:6px}
+@media(max-width:600px){.faq-list summary{padding-right:34px}.parent-detail .note-box{line-height:1.65}}
