@@ -35,3 +35,8 @@
 - Описание инфраструктуры на странице площадок отделено от условий проживания конкретной смены.
 - Страница «Телекей Арт» по адресу `https://telekeymir.ru/info` не отдала доступное текстовое содержимое при проверке; карточка проекта поэтому не приписывает ему неподтверждённую программу.
 - Согласие на публичную публикацию детских фотографий подтверждено владельцем проекта.
+
+| `photos/places/taininskaya-veranda.jpg`, `taininskaya-lodge.jpg` | Официальный сайт «Тайнинской слободы»; `https://tayninskaya-sloboda.ru/` |
+| Дополнительные фотографии Тайнинской слободы в карусели | Каталог туроператора «Алеан», карточка базы отдыха: `https://www.alean.ru/hotels/rossiya/altayskiy_kray/krasnogorskiy_rayon/novozykovo/tajninskaya_sloboda_baza_otdyha/` |
+| Дополнительные фотографии «Тимуровца» в карусели | Официальный фотораздел сайта «ФорУс», изображения `DSC03175_1_11zon.jpg` — `DSC03259_10_11zon.jpg`: `https://www.forus-nsk.ru/lagerya/timurovets/` и `https://www.forus-nsk.ru/o-centre/dokumenty/` |
+
