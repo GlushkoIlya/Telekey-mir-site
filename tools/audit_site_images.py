@@ -47,7 +47,7 @@ for folder in (ROOT / "photos", ROOT / "logo"):
                 im.verify()
             with Image.open(path) as im:
                 width, height = im.size
-                if path.parts[1] == "photos" and (width < 400 or height < 250):
+                if (ROOT / "photos") in path.parents and (width < 400 or height < 250):
                     errors.append(f"Image is too small for site use ({width}x{height}): {path.relative_to(ROOT)}")
                 if path.parts[1] == "photos":
                     rgba = im.convert("RGBA")
