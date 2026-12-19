@@ -109,7 +109,7 @@ def main():
     # Use the original brand wordmark on a small light tile in dark footers on every page.
     for p in a.repo.glob("*.html"):
         s=p.read_text(encoding="utf-8")
-        s=re.sub(r'(<a class="brand footer-brand" href="index\.html"><img class="brand-logo" src=")[^"]+(" alt="Телекей КЭМП">)',
+        s=re.sub(r'(<a class="brand footer-brand" href="[^"]+"><img class="brand-logo" src=")[^"]+(" alt="Телекей КЭМП">)',
                  r'\1logo/footer-logo-archive.png\2',s)
         p.write_text(s,encoding="utf-8")
 
@@ -161,3 +161,5 @@ if __name__=="__main__": main()
 # Idempotent importer rerun to repair already-imported page markup.
 
 # Fix the extra wrapper left by the first carousel conversion.
+
+# Apply the archive wordmark to every footer, including the homepage.
