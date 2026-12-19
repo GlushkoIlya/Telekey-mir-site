@@ -1,0 +1,14 @@
+/* Active-base carousels */
+.venue-carousel{position:relative;min-width:0;margin:8px 0 4px}
+.venue-carousel-track{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 12px;scroll-behavior:smooth}
+.venue-carousel-track::-webkit-scrollbar{display:none}
+.venue-carousel-track figure{flex:0 0 min(72%,520px);min-width:0;margin:0;overflow:hidden;border:1px solid rgba(88,55,134,.12);border-radius:17px;background:#f4f0f7;scroll-snap-align:start}
+.venue-carousel-track img{display:block;width:100%;height:clamp(210px,31vw,340px);max-height:340px;object-fit:cover;object-position:center}
+.venue-carousel-track figcaption{padding:10px 13px;color:#62566f;font-size:12px;font-weight:700}
+.venue-carousel-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:4px 2px 0;color:#675a74;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.venue-carousel-controls button{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(88,55,134,.2);border-radius:50%;background:#fff;color:#583786;font-size:18px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.venue-carousel-controls button:hover{background:#583786;color:#fff;transform:translateY(-1px)}
+.venue-carousel-controls button:focus-visible{outline:3px solid #eb7722;outline-offset:3px}
+.base-explorer-panel{min-height:0}
+@media(max-width:760px){.venue-carousel-track{gap:10px}.venue-carousel-track figure{flex-basis:86%}.venue-carousel-track img{height:clamp(190px,58vw,270px)}.venue-carousel-controls button{width:36px;height:36px}}
+@media(max-width:380px){.venue-carousel-track figure{flex-basis:92%}.venue-carousel-track img{height:190px}}
