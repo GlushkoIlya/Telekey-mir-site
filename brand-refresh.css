@@ -59,3 +59,72 @@ img{height:auto}
 input,select,textarea{font:inherit;max-width:100%}
 :focus-visible{outline:3px solid var(--brand-orange);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* CONTRAST PASS — keep the purple surfaces, never purple text on purple */
+:root{
+  --brand-green-light:#c8ff72;
+  --brand-purple-deep:#43286d;
+}
+/* Hero headline: the lime highlight is intentionally lighter for clear contrast. */
+.hero h1 em,
+.inner-hero h1 em{
+  color:var(--brand-green-light)!important;
+}
+/* Dark brand panels: all ordinary copy and labels remain light. */
+.hero,
+.life-section,
+.team-section,
+.contact-section,
+.inner-hero{
+  color:#fff;
+}
+.life-section .section-title,
+.team-section .section-title,
+.contact-section h2,
+.inner-hero h1{
+  color:#fff;
+}
+.life-section .section-title em,
+.team-section .section-title em,
+.contact-section h2 em,
+.inner-hero .eyebrow,
+.inner-hero .section-kicker{
+  color:var(--brand-green-light)!important;
+}
+/* Shift header is a purple strip, so its labels must be white—not inherited purple. */
+.shift-card-top,
+.shift-card-top span,
+.shift-card-top strong{
+  color:#fff!important;
+}
+.shift-card-top span:last-child{opacity:.72}
+/* Purple buttons always carry white text, including nested labels and icons. */
+.nav-cta,
+.button-dark,
+.nav-cta span,
+.button-dark span{
+  color:#fff!important;
+}
+/* Links on pale cards stay purple; links on dark panels stay white. */
+.life-section .text-link,
+.team-section .text-link,
+.contact-section .text-link,
+.hero .text-link{
+  color:#fff!important;
+}
+.life-section .text-link:hover,
+.team-section .text-link:hover,
+.contact-section .text-link:hover,
+.hero .text-link:hover{
+  color:var(--brand-green-light)!important;
+}
+/* Slightly deeper body copy on pale cards for comfortable reading. */
+.value-card p,
+.shift-card p,
+.soft-card p,
+.offer-copy p,
+.offer-copy li,
+.contact-card small{
+  color:#51465f;
+}
