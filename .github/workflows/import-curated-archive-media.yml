@@ -40,5 +40,5 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Import curated original-site facility photos"
-            git push origin import-curated-archive-media
+            git push origin "${GITHUB_REF_NAME}"
           fi
