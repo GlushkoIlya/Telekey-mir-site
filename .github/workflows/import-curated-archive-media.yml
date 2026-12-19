@@ -2,6 +2,7 @@ name: Import curated archive photos
 on:
   push:
     branches:
+      - main
       - import-curated-archive-media
     paths:
       - '.github/workflows/import-curated-archive-media.yml'
