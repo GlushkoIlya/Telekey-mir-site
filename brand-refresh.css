@@ -362,3 +362,14 @@ button, a { -webkit-tap-highlight-color: rgba(235, 119, 34, .16); }
 .parent-icon>svg{display:block;width:24px;height:24px;flex:none}
 .parent-illustration>svg{display:block;width:92px;height:92px;color:#583786}
 .adventure-card>span>svg{display:block;width:38px;height:38px;color:currentColor}
+
+
+/* CURATED ARCHIVE PHOTOS: facility-only set, no identifiable children */
+.places-archive-block{margin:clamp(36px,6vw,76px) 0}
+.places-archive-block .gallery-section-heading{max-width:760px;margin-bottom:22px}
+.places-archive-gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.places-archive-gallery figure{grid-column:span 2;min-width:0;margin:0;background:#f4f0e9;border-radius:18px;overflow:hidden}
+.places-archive-gallery figure:nth-child(1),.places-archive-gallery figure:nth-child(2){grid-column:span 3}
+.places-archive-gallery img{display:block;width:100%;height:clamp(170px,22vw,290px);object-fit:cover}
+.places-archive-gallery figcaption{padding:12px 15px 15px;font-weight:700;color:#43286d}
+@media(max-width:700px){.places-archive-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.places-archive-gallery figure,.places-archive-gallery figure:nth-child(1),.places-archive-gallery figure:nth-child(2){grid-column:span 1}.places-archive-gallery img{height:165px}}
