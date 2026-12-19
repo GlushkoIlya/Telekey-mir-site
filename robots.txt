@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://glushkoilya.github.io/Telekey-mir-site/sitemap.xml
