@@ -33,3 +33,16 @@ img{max-width:100%}
  .team-photo-row img:last-child{grid-column:1/-1;width:calc(50% - 4px);justify-self:center}
  .team-lighthouse-note{gap:10px}
 }
+
+
+/* Keep the lighthouse beside the team message, large enough to read as a symbol. */
+.team-section .team-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(130px,.38fr);align-items:center;gap:clamp(20px,3vw,44px);}
+.team-section .team-lighthouse-decoration{position:static!important;display:block;width:clamp(132px,15vw,190px)!important;height:auto!important;max-width:190px!important;max-height:230px!important;object-fit:contain!important;justify-self:center;align-self:center;opacity:1!important;}
+@media(max-width:760px){.team-section .team-grid{grid-template-columns:minmax(0,1fr) 104px!important;align-items:center;gap:18px;}.team-section .team-grid>div:first-child{grid-column:1;grid-row:1;}.team-section .team-grid .team-copy{grid-column:1/-1;grid-row:2;}.team-section .team-lighthouse-decoration{grid-column:2;grid-row:1;width:100px!important;max-width:100px!important;max-height:150px!important;}}
+
+/* Final cascade overrides: keep the team-page lighthouse genuinely prominent. */
+.team-lighthouse-note img{width:100%!important;height:clamp(190px,24vw,260px)!important;max-width:210px!important;max-height:260px!important;flex:0 0 auto!important;}
+@media(max-width:760px){.team-lighthouse-note img{width:100%!important;height:170px!important;max-width:112px!important;max-height:170px!important;}}
+@media(max-width:420px){.team-lighthouse-note img{width:100%!important;height:140px!important;max-width:88px!important;max-height:140px!important;}}
+/* Override the former sticky, portrait-like offer image slot. */
+.offer-feature>.offer-photo{position:relative!important;top:auto!important;max-height:none!important;}

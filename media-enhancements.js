@@ -1,6 +1,6 @@
 /* Lightweight media viewer for locally hosted camp photos and videos. */
 (() => {
- const images=[...document.querySelectorAll('.gallery-mosaic img,.photo-story-grid img,.offer-photo-strip img,.team-photo-row img')];
+ const images=[...document.querySelectorAll('.gallery-mosaic img,.photo-story-grid img,.offer-photo-strip img,.team-photo-row img,.team-department-media img')];
  if(!images.length)return;
  const layer=document.createElement('div');layer.className='media-lightbox';layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','Просмотр фотографии');
  layer.innerHTML='<button class="media-close" type="button" aria-label="Закрыть">×</button><button class="media-prev" type="button" aria-label="Предыдущее фото">‹</button><img alt=""><button class="media-next" type="button" aria-label="Следующее фото">›</button><p class="media-caption"></p>';
