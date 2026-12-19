@@ -613,3 +613,45 @@ body.shift-viewer-open { overflow:hidden; }
  .team-department-media-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
  .team-department-media-pair img{max-height:none!important;}
 }
+
+
+/* Taininskaya catalogue photos: a calm 3 × 2 tile with no image cropping. */
+.taininskaya-photo-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+  margin:22px 0 18px;
+}
+.taininskaya-photo-grid figure{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  min-width:0;margin:0;padding:10px;background:#fff;border:1px solid rgba(88,55,134,.12);
+  border-radius:14px;box-shadow:0 8px 22px rgba(44,26,67,.06);
+}
+.taininskaya-photo-grid img{
+  display:block;width:100%;height:auto;max-height:240px;object-fit:contain;
+  background:#fff;border-radius:8px;
+}
+.taininskaya-photo-grid figcaption{
+  padding:9px 4px 2px;color:#665d71;font-size:11px;line-height:1.45;text-align:center;
+}
+@media(max-width:760px){.taininskaya-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.taininskaya-photo-grid figure{padding:8px}.taininskaya-photo-grid figcaption{font-size:10px}}
+@media(max-width:360px){.taininskaya-photo-grid{gap:8px}.taininskaya-photo-grid figure{padding:6px}}
+
+/* Team photographs retain their own proportions; white space is preferable to cropping. */
+.team-department-media{
+  display:grid!important;place-items:center;min-width:0;
+  padding:12px;background:#fff!important;border:1px solid rgba(88,55,134,.1);
+}
+.team-department-media img,
+.team-department-media-pair img{
+  width:auto!important;max-width:100%!important;height:auto!important;
+  max-height:none!important;min-height:0!important;aspect-ratio:auto!important;
+  object-fit:contain!important;object-position:center!important;background:#fff!important;
+}
+.team-department-media-pair{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+  gap:12px;padding:12px;background:#fff;border:1px solid rgba(88,55,134,.1);
+}
+.team-department-media-pair img{justify-self:center;}
+@media(max-width:640px){
+ .team-department-media{padding:10px}
+ .team-department-media-pair{gap:8px;padding:8px}
+}
