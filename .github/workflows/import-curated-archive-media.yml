@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - import-curated-archive-media-v2
+      - import-curated-archive-media-v3
     paths:
       - '.github/workflows/import-curated-archive-media.yml'
       - 'tools/import_curated_archive_media.py'
