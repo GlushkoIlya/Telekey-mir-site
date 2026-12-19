@@ -754,3 +754,8 @@ button, a { -webkit-tap-highlight-color: rgba(235, 119, 34, .16); }
 .home-base-carousel-note{margin:14px 0 0;color:#71647e;font-size:10px;line-height:1.6;}
 @media(max-width:900px){.home-base-carousel-track{grid-template-columns:repeat(2,minmax(0,1fr));}.home-base-card-copy p{min-height:0;}}
 @media(max-width:600px){.home-base-carousel-track{grid-template-columns:1fr;gap:14px;}.home-base-card-copy{padding:15px 16px 18px;}}
+
+/* Homepage venue galleries: remove the old card padding around the media viewport. */
+.home-base-card>.home-venue-gallery{padding:0!important;}
+.home-base-card>.home-base-card-copy{padding:16px 18px 19px!important;}
+.home-base-card .home-venue-slide img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;}
