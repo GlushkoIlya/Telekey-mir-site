@@ -229,3 +229,16 @@ img.image-unavailable{visibility:hidden}
 
 /* Responsive VK Video embeds in the public media gallery. */
 .diary-video-embed{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:14px;background:#17131d}
+
+
+/* Grouped video archive: clear shift headings and a distinct final-clips collection. */
+.diary-video-group{margin:34px 0 46px}
+.diary-video-group-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.diary-video-group-heading h3{margin:0;color:var(--brand-purple);font:800 clamp(20px,2.5vw,27px)/1.2 "Montserrat Alternates",sans-serif}
+.diary-video-group-heading span{flex:none;padding:7px 11px;border-radius:30px;background:#edf5df;color:#51465f;font-size:11px;font-weight:800}
+.diary-video-group .diary-video-grid{margin-top:0}
+.diary-video-card{padding:clamp(12px,1.8vw,18px);box-shadow:0 10px 28px rgba(55,35,79,.06);transition:transform .2s ease,box-shadow .2s ease}
+.diary-video-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(55,35,79,.11)}
+.diary-video-card h4{margin:0 0 7px;color:var(--brand-purple);font:800 17px/1.35 "Montserrat Alternates",sans-serif}
+.diary-video-meta{font-size:12px}
+@media(max-width:700px){.diary-video-group{margin:28px 0 36px}.diary-video-group-heading{align-items:flex-start}.diary-video-group-heading h3{font-size:20px}}
