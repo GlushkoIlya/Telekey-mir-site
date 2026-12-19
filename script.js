@@ -9,6 +9,9 @@ document.querySelectorAll('img[data-fallback]').forEach((image) => {
     image.dataset.fallbackTried = 'true';
     image.src = fallback;
   });
+  if (image.complete && image.naturalWidth === 0) {
+    image.dispatchEvent(new Event('error'));
+  }
 });
 
 // Keep images usable even if a remote fallback is temporarily unavailable.
