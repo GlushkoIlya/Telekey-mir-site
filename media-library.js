@@ -21,7 +21,7 @@
  if(list){
    loadJson('videos/diaries/manifest.json').then(items=>{
      const valid=items.filter(item=>(item.type==='vk'&&typeof item.embed==='string'&&/^https:\/\/vk\.ru\/video_ext\.php\?/.test(item.embed))||typeof item.file==='string');
-     if(!valid.length){list.innerHTML='<p class="video-empty">Видео-дневники появятся здесь после добавления публикаций в список.</p>';return;}
+     if(!valid.length)return;
      const groups=new Map();
      valid.forEach(item=>{
        const isFinal=/финальн(ый|ого) клип/i.test(item.title||'')||/финальн(ый|ого) клип/i.test(item.shift||'');
@@ -29,8 +29,8 @@
        if(!groups.has(key))groups.set(key,[]);
        groups.get(key).push(item);
      });
-     list.replaceChildren();
-     groups.forEach((groupItems,groupName)=>{
+     const hasStaticVk=list.querySelector('.diary-video-embed');
+     groups.forEach((groupItems,groupName)=>{ if(hasStaticVk && groupItems.every(item=>item.type==='vk')) return;
        const section=document.createElement('section');section.className='diary-video-group';
        const heading=document.createElement('div');heading.className='diary-video-group-heading';
        const title=document.createElement('h3');title.textContent=groupName;
