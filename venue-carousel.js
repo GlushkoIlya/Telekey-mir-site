@@ -22,7 +22,7 @@
     };
     const go = (index) => {
       const target = Math.max(0, Math.min(slides.length - 1, index));
-      track.scrollTo({left: slides[target].offsetLeft - track.offsetLeft, behavior:'smooth'});
+      track.scrollTo({left: slides[target].offsetLeft, behavior:'smooth'});
     };
     prev.addEventListener('click', () => go(active - 1));
     next.addEventListener('click', () => go(active + 1));
