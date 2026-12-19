@@ -20,6 +20,7 @@ import csv
 import hashlib
 import os
 import re
+import xml.etree.ElementTree as ET
 import sys
 import time
 from collections import defaultdict, deque
@@ -279,9 +280,46 @@ class ImageCrawler:
             record["status"] = f"error:{type(exc).__name__}:{exc}"
             print(f"[WARN] {url}: {exc}", file=sys.stderr)
 
+    def seed_sitemaps(self):
+        """Add URLs from sitemap.xml (including sitemap indexes) to the crawl queue."""
+        candidates = [urljoin(self.start_url, "/sitemap.xml"),
+                      urljoin(self.start_url, "/sitemap_index.xml")]
+        if self.robots:
+            try:
+                robots_response = self.polite_get(urljoin(self.start_url, "/robots.txt"))
+                if robots_response.ok:
+                    for line in robots_response.text.splitlines():
+                        if line.lower().startswith("sitemap:"):
+                            candidates.append(line.split(":", 1)[1].strip())
+            except requests.RequestException:
+                pass
+        seen_maps = set()
+        while candidates:
+            sitemap_url = candidates.pop(0)
+            if sitemap_url in seen_maps:
+                continue
+            seen_maps.add(sitemap_url)
+            try:
+                response = self.polite_get(sitemap_url)
+                if not response.ok:
+                    continue
+                root = ET.fromstring(response.content)
+                for loc in root.findall(".//{*}loc"):
+                    target = clean_url(loc.text or "", sitemap_url)
+                    if not target:
+                        continue
+                    if target.lower().endswith(".xml") and self.allowed_host(target):
+                        candidates.append(target)
+                    elif self.allowed_host(target) and target not in self.queued:
+                        self.queue.append(target)
+                        self.queued.add(target)
+            except (requests.RequestException, ET.ParseError):
+                continue
+
     def run(self):
         self.queue = deque([self.start_url])
         self.queued.add(self.start_url)
+        self.seed_sitemaps()
         while self.queue and len(self.visited) < self.max_pages:
             url = self.queue.popleft()
             if url in self.visited:
