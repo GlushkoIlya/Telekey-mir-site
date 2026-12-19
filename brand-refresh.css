@@ -473,3 +473,87 @@ button, a { -webkit-tap-highlight-color: rgba(235, 119, 34, .16); }
 .team-photo-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .team-photo-row img,.team-photo-row img:nth-child(2){display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;transform:none;border-radius:18px}
 @media(max-width:760px){.team-photo-row{grid-template-columns:repeat(2,minmax(0,1fr))}.team-photo-row img,.team-photo-row img:nth-child(2){height:auto;aspect-ratio:4/3}}
+
+
+/* 2027 layout refinement: full-height day story, balanced photos and expandable shift cards. */
+.life-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;min-height:clamp(640px,calc(100svh - 76px),860px)}
+.life-image{position:relative;align-self:stretch;width:100%;height:100%;min-height:0;aspect-ratio:auto;overflow:hidden}
+.life-image img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:saturate(.94)}
+.life-copy{align-self:center;padding:clamp(38px,5vw,76px) clamp(28px,5vw,76px)}
+@media(max-width:760px){.life-section{grid-template-columns:1fr;min-height:0}.life-image{height:auto;min-height:0;aspect-ratio:4/3}.life-image img{position:absolute}.life-copy{padding:42px 7% 48px}}
+.team-photo-row{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px}
+.team-photo-row img,.team-photo-row img:nth-child(2){display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;transform:none;border-radius:18px}
+.team-lighthouse-decoration{display:block;width:clamp(64px,8vw,112px);height:auto;object-fit:contain;position:absolute;right:8%;top:36px;opacity:.95}
+.team-section .team-inner{position:relative}
+.team-lighthouse-note{display:flex;align-items:center;gap:18px;padding:14px 20px;border-radius:18px;background:#f2ecf8;color:#4c3470}
+.team-lighthouse-note img{display:block;width:58px;height:76px;object-fit:contain;flex:none}
+.team-lighthouse-note p{margin:0;font-size:13px;line-height:1.65}
+.team-department-media-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.team-department-media-pair img{aspect-ratio:3/4;object-fit:cover}
+.photo-band-balanced{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,72px);height:auto;min-height:0;padding:clamp(36px,6vw,80px) 8%;background:#f3eef8}
+.photo-band-balanced>img{position:static;display:block;width:100%;height:auto;max-height:500px;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
+.photo-band-balanced>div{position:static;max-width:540px;padding:0;background:transparent;color:var(--brand-purple)}
+.photo-band-balanced>div h2{margin:12px 0 18px}
+.photo-band-balanced>div p{max-width:450px;color:#71647e;line-height:1.8}
+.base-explorer{margin:28px 0 12px;padding:clamp(18px,3vw,30px);border-radius:26px;background:#f5f0f9}
+.base-explorer-tabs{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 22px}
+.base-explorer-tabs button{min-height:42px;padding:0 17px;border:1px solid rgba(88,55,134,.18);border-radius:30px;background:#fff;color:#583786;font:700 12px/1 Manrope,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.base-explorer-tabs button.is-active,.base-explorer-tabs button[aria-selected="true"]{background:#583786;color:#fff;border-color:#583786}
+.base-explorer-tabs button:focus-visible{outline:3px solid #eb7722;outline-offset:3px}
+.base-explorer-panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:clamp(22px,4vw,44px);align-items:center}
+.base-explorer-panel[hidden]{display:none}
+.base-explorer-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.base-explorer-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;background:#e8e0ee}
+.base-explorer-media img:only-child{grid-column:1/-1;aspect-ratio:16/9}
+.base-explorer-copy{min-width:0}
+.base-explorer-copy h3{margin:10px 0 14px;color:#583786;font:800 clamp(25px,3vw,36px)/1.2 "Montserrat Alternates",sans-serif}
+.base-explorer-copy p{color:#71647e;font-size:13px;line-height:1.8}
+.base-source-link{display:inline-block;margin-top:8px;color:#583786;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.base-explorer-heading{display:grid;grid-template-columns:1fr minmax(250px,.8fr);align-items:end;gap:24px;margin:50px 0 10px}
+.base-explorer-heading h2{margin:8px 0 0}
+.base-explorer-heading p{color:#71647e;font-size:13px;line-height:1.8}
+.places-intro-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:34px 0}
+.places-intro-cards .soft-card{min-width:0;border-radius:22px}
+.home-base-explorer{margin-top:46px}
+.home-base-explorer .base-explorer-panel{grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);padding:14px;border-radius:24px;background:#f5f0f9}
+.home-base-explorer .base-explorer-copy{padding:12px 20px}
+.projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:32px 0}
+.project-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid rgba(88,55,134,.12);border-radius:24px;background:#fff;box-shadow:0 14px 32px rgba(44,26,67,.07)}
+.project-card-brand{display:flex;align-items:center;justify-content:center;min-height:190px;padding:24px;background:#f5f0f9}
+.project-card-brand img{display:block;max-width:100%;max-height:150px;width:auto;height:auto;object-fit:contain}
+.project-lavka .project-card-brand{background:#22162f}
+.project-lavka .project-card-brand img{max-height:155px;border-radius:10px}
+.project-card-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:24px}
+.project-index{color:#8b6bb0;font-size:9px;font-weight:800;letter-spacing:.14em}
+.project-card-copy h2{margin:12px 0;color:#583786;font:800 25px/1.2 "Montserrat Alternates",sans-serif}
+.project-card-copy p{flex:1;color:#71647e;font-size:13px;line-height:1.8}
+.project-card-copy .button{margin-top:16px}
+.projects-future{display:flex;align-items:center;gap:18px;margin:28px 0;padding:22px 26px;border-radius:20px;background:#eee8f5}
+.projects-future>span{font-size:32px;color:#eb7722}
+.projects-future h2{margin:0 0 6px;color:#583786;font:800 20px "Montserrat Alternates",sans-serif}
+.projects-future p{margin:0;color:#71647e;font-size:13px;line-height:1.7}
+.projects-teaser-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+.project-teaser{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:14px 18px;border:1px solid rgba(88,55,134,.12);border-radius:18px;background:#fff;text-decoration:none;box-shadow:0 8px 22px rgba(44,26,67,.05)}
+.project-teaser img{display:block;max-width:68%;max-height:66px;width:auto;height:auto;object-fit:contain}
+.project-teaser span{color:#583786;font-size:11px;font-weight:800;white-space:nowrap}
+.offer-feature{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.28fr);gap:0;align-items:start;overflow:hidden;margin:24px 0;border-radius:24px}
+.offer-feature>.offer-photo{position:sticky;top:100px;min-width:0;max-height:340px;overflow:hidden}
+.offer-feature .shift-photo-carousel{height:auto;min-height:0;aspect-ratio:4/3}
+.offer-feature .shift-carousel-image{height:100%;aspect-ratio:4/3}
+.offer-feature .offer-copy{min-width:0;padding:clamp(22px,3vw,38px)}
+.offer-copy h2{font-size:clamp(23px,2.8vw,34px);line-height:1.2}
+.offer-copy p,.offer-copy li{font-size:13px;line-height:1.75}
+.offer-copy h3{font-size:16px;margin:22px 0 8px}
+.offer-details{margin:20px 0 0;border-top:1px solid rgba(88,55,134,.16);padding-top:16px}
+.offer-details summary{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;color:#583786;font-weight:800;font-size:13px;list-style:none}
+.offer-details summary::-webkit-details-marker{display:none}
+.offer-details summary:after{content:"+";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eee7f5;font-size:20px;flex:none}
+.offer-details[open] summary:after{content:"−"}
+.offer-details-content{padding-top:12px}
+.offer-photo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.offer-photo-strip img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.footer-brand{max-width:190px;padding:0;background:transparent;border-radius:0}
+.footer-brand .brand-logo{display:block;width:auto;max-width:190px;height:auto;max-height:52px;object-fit:contain}
+.site-footer{align-items:center}
+@media(max-width:900px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.base-explorer-panel,.home-base-explorer .base-explorer-panel{grid-template-columns:1fr}.base-explorer-heading{grid-template-columns:1fr;gap:8px}.offer-feature{grid-template-columns:minmax(200px,.7fr) minmax(0,1.3fr)}.offer-feature>.offer-photo{top:86px}}
+@media(max-width:640px){.team-photo-row{grid-template-columns:1fr 1fr}.team-photo-row img:last-child{grid-column:1/-1;max-width:100%;aspect-ratio:16/9}.team-lighthouse-decoration{display:none}.team-lighthouse-note{align-items:flex-start;padding:13px}.team-lighthouse-note img{width:46px;height:60px}.photo-band-balanced{grid-template-columns:1fr;gap:20px;padding:30px 7%}.photo-band-balanced>img{aspect-ratio:16/10;max-height:none}.places-intro-cards{grid-template-columns:1fr;gap:10px}.base-explorer{padding:16px;border-radius:20px}.base-explorer-tabs{gap:7px}.base-explorer-tabs button{min-height:38px;padding:0 12px;font-size:11px}.base-explorer-panel{grid-template-columns:1fr;gap:16px}.base-explorer-media{gap:8px}.base-explorer-media img{border-radius:12px}.home-base-explorer .base-explorer-copy{padding:8px 6px 14px}.projects-grid,.projects-teaser-grid{grid-template-columns:1fr}.project-card-brand{min-height:150px}.project-card-copy{padding:20px}.offer-feature{grid-template-columns:1fr}.offer-feature>.offer-photo{position:relative;top:auto;max-height:none}.offer-feature .shift-photo-carousel{aspect-ratio:16/10}.offer-feature .offer-copy{padding:20px}.offer-photo-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.site-footer{flex-wrap:wrap;justify-content:center;text-align:center}.footer-brand{width:100%;justify-content:center}}
