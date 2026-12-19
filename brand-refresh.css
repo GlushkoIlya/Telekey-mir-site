@@ -759,3 +759,21 @@ button, a { -webkit-tap-highlight-color: rgba(235, 119, 34, .16); }
 .home-base-card>.home-venue-gallery{padding:0!important;}
 .home-base-card>.home-base-card-copy{padding:16px 18px 19px!important;}
 .home-base-card .home-venue-slide img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;}
+
+
+/* Homepage values: keep complete headings visible on narrow screens. */
+.values-grid{align-items:stretch;}
+.value-card{min-width:0;overflow:visible;}
+.value-card h3{max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal;hyphens:auto;line-height:1.2;}
+.value-number{display:none!important;}
+@media(max-width:700px){
+ .values-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+ .value-card{padding:20px 16px;min-height:0;}
+ .value-card h3{font-size:clamp(17px,4.7vw,21px);letter-spacing:-.025em;}
+ .value-card p{font-size:13px;line-height:1.55;}
+}
+@media(max-width:360px){
+ .values-grid{grid-template-columns:1fr;}
+ .value-card{padding:22px 20px;}
+ .value-card h3{font-size:21px;}
+}
