@@ -1,0 +1,61 @@
+/* TELEKEY MIR — brand refresh
+   Brand palette: green #88B92A, orange #EB7722, purple #583786 */
+:root{
+ --brand-green:#88B92A;--brand-orange:#EB7722;--brand-purple:#583786;
+ --navy:var(--brand-purple);--navy2:#43286d;--ink:#35234f;--muted:#756b80;
+ --cream:#fffdf8;--yellow:var(--brand-orange);--mint:#dcedbd;--lilac:#e9e0f4;
+ --coral:var(--brand-orange);--line:rgba(88,55,134,.16);
+ --brand-shadow:0 16px 42px rgba(55,35,79,.10);
+}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{background:var(--cream);color:var(--ink)}
+a{transition:color .2s ease,background .2s ease,transform .2s ease}
+a:hover{color:var(--brand-green)}
+.announcement{background:var(--brand-green);color:#fff}
+.announcement a{border-color:rgba(255,255,255,.75)}
+.announcement-dot{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22)}
+.site-header{background:rgba(255,253,248,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.main-nav>a:not(.nav-cta){color:var(--brand-purple)}
+.main-nav>a:not(.nav-cta):hover{color:var(--brand-green)}
+.nav-cta,.button-dark{background:var(--brand-purple)!important;color:#fff!important}
+.nav-cta:hover,.button-dark:hover{background:var(--brand-green)!important;color:#fff!important}
+.button-yellow,.button:not(.button-dark){background:var(--brand-green);color:#fff}
+.button-yellow:hover,.button:not(.button-dark):hover{background:var(--brand-orange);color:#fff;transform:translateY(-2px)}
+.hero{background:var(--brand-purple)}
+.hero h1 em,.section-title em,.inner-hero h1 em{color:var(--brand-green)}
+.hero .button-yellow{background:var(--brand-orange);color:#fff}
+.hero .button-yellow:hover{background:var(--brand-green)}
+.ticker{background:var(--brand-orange);color:#fff}
+.section-kicker,.eyebrow:not(.light){color:var(--brand-green)}
+.section-title,.inner-hero h1,.offer-copy h2{color:var(--brand-purple)}
+.value-card,.soft-card,.shift-card,.contact-card,.faq-item,.parent-links>a{box-shadow:var(--brand-shadow);border:1px solid var(--line)}
+.value-lilac{background:#eee7f6}.value-mint{background:#edf5df}.value-peach{background:#fff0e5}.value-yellow{background:#fff4dc}
+.value-icon,.shift-symbol{color:var(--brand-orange)}
+.life-section,.team-section,.contact-section{background:var(--brand-purple);color:#fff}
+.life-section .section-title em,.team-section .section-title em,.contact-section h2 em{color:#b7df79}
+.day-list>div{border-color:rgba(255,255,255,.2)}
+.day-list i{color:#b7df79}
+.shift-card{overflow:hidden;border-radius:26px}
+.shift-card-top{background:var(--brand-purple);color:#fff}
+.shift-card-body .shift-date,.offer-meta{color:var(--brand-orange)}
+.shift-card .text-link,.offer-copy .text-link{color:var(--brand-purple)}
+.offer-feature{border:1px solid var(--line);box-shadow:var(--brand-shadow);border-radius:28px}
+.offer-feature.winter{background:#f0eaf7}.offer-feature.summer{background:#eff5e5}.offer-feature.day{background:#fff0e5}
+.offer-price{color:var(--brand-purple)}
+.offer-price small,.offer-price span{color:var(--muted)}
+.inner-hero{background:linear-gradient(125deg,#583786 0%,#43286d 100%);color:#fff}
+.inner-hero h1{color:#fff}
+.inner-hero .eyebrow{color:#b7df79}
+.inner-section{background:var(--cream)}
+.note-box{background:#edf5df;border-left:4px solid var(--brand-green)}
+.contact-section .button-yellow{background:var(--brand-orange)}
+.contact-section .button-yellow:hover{background:var(--brand-green)}
+.site-footer{background:#2f1d4b;color:#fff}
+.back-top{color:#b7df79}
+img{height:auto}
+.gallery-mosaic img,.photo-story-grid img,.offer-photo-strip img,.team-photo-row img{cursor:zoom-in;transition:transform .35s ease,filter .35s ease}
+.gallery-mosaic img:hover,.photo-story-grid img:hover,.offer-photo-strip img:hover,.team-photo-row img:hover{transform:scale(1.025);filter:saturate(1.08)}
+/* Accessible, consistent form controls */
+input,select,textarea{font:inherit;max-width:100%}
+:focus-visible{outline:3px solid var(--brand-orange);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
