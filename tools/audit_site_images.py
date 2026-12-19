@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = [ROOT / name for name in (
     "index.html", "about.html", "places.html", "offers.html", "team.html",
-    "gallery.html", "parents.html", "faq.html", "contacts.html"
+    "gallery.html", "projects.html", "parents.html", "faq.html", "contacts.html"
 )]
 RASTER = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 errors = []
