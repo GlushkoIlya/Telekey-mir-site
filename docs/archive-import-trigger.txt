@@ -1,0 +1,1 @@
+One-time trigger for the full original photo archive preservation workflow. The workflow checks out main and commits verified originals there.
