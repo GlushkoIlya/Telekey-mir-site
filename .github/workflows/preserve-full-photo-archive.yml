@@ -66,6 +66,8 @@ jobs:
             echo "No archive changes to commit."
           else
             git commit -m "Preserve complete original photo archive with inventory"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
 
