@@ -55,3 +55,8 @@ https://glushkoilya.github.io/Telekey-mir-site/
 - [Разработка и публикация](docs/DEPLOYMENT.md) — локальный запуск, PR и GitHub Pages.
 
 Полный импорт исходных фотографий выполняется вручную через Actions workflow **Preserve full original photo archive**. Исходные изображения сохраняются без изменения байтов в `photos/archive-originals/` через Git LFS, вместе с SHA-256 манифестом. Успешное завершение workflow и проверка чистого LFS checkout обязательны до удаления временного Actions artifact.
+
+
+## Полный исходный фотоархив
+
+В `photos/archive-originals/` сохранены **744 оригинальных изображения** из исходного архива (около 199,5 МБ) через Git LFS. Все неиспользуемые фотографии сохранены. Реестр с SHA-256, исходными именами, размерами и статусами использования: [MANIFEST.csv](photos/archive-originals/MANIFEST.csv). Подробности — [docs/MEDIA_ARCHIVE.md](docs/MEDIA_ARCHIVE.md).
