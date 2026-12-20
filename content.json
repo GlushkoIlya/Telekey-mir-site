@@ -1,0 +1,66 @@
+{
+  "shifts": [
+    {
+      "id": "winter-2027",
+      "title": "Зимняя рождественская смена",
+      "date": "4–8 января 2027 года",
+      "place": "ДСОЛКД «Тимуровец», Новосибирская область",
+      "meta": "ЗИМА · 4–8 ЯНВАРЯ 2027 · «ТИМУРОВЕЦ»",
+      "description": "Рождественская смена — это волшебные зимние дни, чудеса, подарки, игры, мастерские и уютная атмосфера Кэмпа.",
+      "price": "33 075 ₽ при бронировании до 31 декабря 2026 года",
+      "age": "6–17 лет",
+      "details": "Заезд 4 января с 11:00, выезд 8 января в 10:00. Проживание в благоустроенных корпусах, пятиразовое питание, трансфер, программа, мастер-классы, подарки и медицинское сопровождение. Условия и стоимость перед бронированием уточняйте у организаторов.",
+      "images": [
+        "photos/shifts/2027-winter-timurovets/0ae55b9f-f313-4bbe-9.jpg",
+        "photos/shifts/2027-winter-timurovets/0fbde67c-397b-4d8d-a.jpg.webp",
+        "photos/shifts/2027-winter-timurovets/3c80ed02-ed7c-4542-9.jpg",
+        "photos/shifts/2027-winter-timurovets/74759755-9e7b-4086-9.jpg.webp",
+        "photos/shifts/2027-winter-timurovets/9af1d140-496a-406d-b.jpg.webp",
+        "photos/shifts/2027-winter-timurovets/a88f78fd-e16c-478b-8.jpg.webp",
+        "photos/shifts/2027-winter-timurovets/b7eac6b8-82e6-4d3b-b.jpg.webp"
+      ],
+      "theme": "winter",
+      "visible": true
+    },
+    {
+      "id": "summer-universe-2027",
+      "title": "Тайны Вселенной",
+      "date": "28 июня — 8 июля 2027 года",
+      "place": "«Тайнинская слобода», Алтайский край",
+      "meta": "ЛЕТО · 28 ИЮНЯ — 8 ИЮЛЯ 2027 · АЛТАЙ",
+      "description": "Мы снова отправляемся на Алтай — открывать тайны Вселенной, начиная со своей собственной. Игры, общение, мастерские и жизнь Кэмпа на природе.",
+      "price": "От 54 000 ₽ при раннем бронировании; условия зависят от способа и даты оплаты.",
+      "age": "6–17 лет",
+      "details": "База отдыха «Тайнинская слобода», Красногорский район, село Новозыково. В стоимость включены проживание, пятиразовое питание, программа, мастер-классы, подарки и медицинское сопровождение. Трансфер оплачивается отдельно. Уточняйте актуальные условия у организаторов.",
+      "images": [
+        "photos/shifts/2027-summer-universe/077daebd-438a-4287-9.jpg.webp",
+        "photos/shifts/2027-summer-universe/2231b50e-410f-4d05-b.jpg.webp",
+        "photos/shifts/2027-summer-universe/429436dd-5ed2-47c0-9.jpg.webp",
+        "photos/shifts/2027-summer-universe/56977ae6-0e4d-4a27-8.jpg.webp",
+        "photos/shifts/2027-summer-universe/59050b3c-fcb7-4a94-9.jpg.webp",
+        "photos/shifts/2027-summer-universe/6eaa3ed4-1d66-4222-8.jpg.webp",
+        "photos/shifts/2027-summer-universe/a73e414a-e72d-4430-a.jpg.webp",
+        "photos/shifts/2027-summer-universe/d92b5728-b18b-4ced-9.jpg.webp"
+      ],
+      "theme": "summer",
+      "visible": true
+    },
+    {
+      "id": "summer-day-2027",
+      "title": "Летняя дневная смена",
+      "date": "Июнь 2027 года",
+      "place": "Пространство «Телекей Академ»",
+      "meta": "ЛЕТО · ИЮНЬ 2027",
+      "description": "Летняя дневная смена запланирована на июнь 2027 года в пространстве «Телекей Академ». Подробности программы и условий уточняйте у команды лагеря.",
+      "price": "",
+      "age": "",
+      "details": "На официальной странице каталога пока опубликованы только месяц и площадка. Даты, программа, возрастные условия и стоимость уточняйте у организаторов.",
+      "images": [
+        "photos/team/archive-team-counselors.jpg"
+      ],
+      "theme": "day",
+      "visible": true
+    }
+  ],
+  "overrides": {}
+}
