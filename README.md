@@ -43,3 +43,15 @@
 GitHub Actions публикует сайт из ветки `main`.
 
 https://glushkoilya.github.io/Telekey-mir-site/
+
+
+## Передача проекта ИИ-агентам
+
+Перед началом работы обязательно прочитайте:
+- [AGENTS.md](AGENTS.md) — обязательные правила для ИИ-агентов.
+- [Карта проекта](docs/PROJECT_MAP.md) — страницы, стили, скрипты и каталоги медиа.
+- [Руководство агента](docs/AGENT_PLAYBOOK.md) — инструменты, приёмы, проверки и типовые ошибки.
+- [Фотоархив и медиареестр](docs/MEDIA_ARCHIVE.md) — оригиналы, web-копии, источники и полный импорт.
+- [Разработка и публикация](docs/DEPLOYMENT.md) — локальный запуск, PR и GitHub Pages.
+
+Полный импорт исходных фотографий выполняется вручную через Actions workflow **Preserve full original photo archive**. Исходные изображения сохраняются без изменения байтов в `photos/archive-originals/` через Git LFS, вместе с SHA-256 манифестом. Успешное завершение workflow и проверка чистого LFS checkout обязательны до удаления временного Actions artifact.

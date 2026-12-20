@@ -1,0 +1,67 @@
+name: Preserve full original photo archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: preserve-full-photo-archive
+  cancel-in-progress: false
+
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main with LFS
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          lfs: true
+          fetch-depth: 0
+
+      - name: Download original archive artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: telekey-original-site-images
+          path: archive
+          repository: ${{ github.repository }}
+          run-id: 50527655369
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install Git LFS and image metadata library
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git-lfs
+          git lfs install
+          python -m pip install Pillow
+
+      - name: Preserve every image and generate SHA-256 inventory
+        run: python tools/preserve_full_photo_archive.py --archive archive
+
+      - name: Track originals with Git LFS
+        run: |
+          git lfs track "photos/archive-originals/**"
+          git add .gitattributes photos/archive-originals
+          git diff --cached --check
+
+      - name: Commit and push archive originals
+        env:
+          GIT_LFS_SKIP_SMUDGE: "0"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then
+            echo "No archive changes to commit."
+          else
+            git commit -m "Preserve complete original photo archive with inventory"
+            git push origin HEAD:main
+          fi
+
+      - name: Verify LFS objects are tracked
+        run: |
+          git lfs ls-files photos/archive-originals
+          test -s photos/archive-originals/MANIFEST.csv
+          echo "Archive preservation workflow completed. Verify a clean LFS checkout before deleting the source artifact."
