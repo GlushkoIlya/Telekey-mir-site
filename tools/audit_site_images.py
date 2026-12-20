@@ -42,6 +42,10 @@ for folder in (ROOT / "photos", ROOT / "logo"):
     for path in folder.rglob("*"):
         if not path.is_file() or path.suffix.lower() not in RASTER:
             continue
+        # Original source archive is preserved in Git LFS and is not served by the website.
+        # GitHub Pages checkout intentionally does not download these large LFS objects.
+        if "archive-originals" in path.parts:
+            continue
         try:
             with Image.open(path) as im:
                 im.verify()
