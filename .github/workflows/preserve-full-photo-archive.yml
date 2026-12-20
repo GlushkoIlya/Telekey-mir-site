@@ -2,6 +2,9 @@ name: Preserve full original photo archive
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - archive/run-full-photo-import
 
 permissions:
   contents: write
