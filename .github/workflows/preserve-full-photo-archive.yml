@@ -4,8 +4,12 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - archive/run-full-photo-import
-      - archive/run-full-photo-import-verification
+      - main
+    paths:
+      - '.github/workflows/preserve-full-photo-archive.yml'
+      - 'tools/preserve_full_photo_archive.py'
+      - '.gitattributes'
+      - 'photos/archive-originals/**'
 
 permissions:
   contents: write
