@@ -84,7 +84,7 @@ def main():
         ])
 
     with MANIFEST.open("w", newline="", encoding="utf-8-sig") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\\n")
         writer.writerow(["Исходный путь в архиве", "Путь в репозитории", "Размер, байт",
                          "SHA-256", "Формат", "Ширина", "Высота", "Использование (эвристика)"])
         writer.writerows(rows)
