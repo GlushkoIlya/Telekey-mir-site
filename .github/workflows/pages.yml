@@ -30,10 +30,26 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare public site bundle
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='docs/' \
+            --exclude='tools/' \
+            --exclude='photos/archive-originals/' \
+            --exclude='archive/' \
+            --exclude='AGENTS.md' \
+            --exclude='README.md' \
+            --exclude='*.md' \
+            --exclude='*.csv' \
+            ./ "$RUNNER_TEMP/site/"
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ${{ runner.temp }}/site
   deploy:
     if: github.event_name != 'pull_request'
     environment:
