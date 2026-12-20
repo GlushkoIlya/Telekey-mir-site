@@ -11,3 +11,10 @@
 .insert-marker.active button{border:1px solid var(--orange);background:#fff7f0;color:#9a4a12;box-shadow:0 2px 8px #eb772222}
 .canvas-empty{margin:0 50px 50px!important;min-height:100px;display:grid;place-items:center}
 @media(max-width:650px){.insert-hint{display:none}.insert-marker{padding:0 5px;gap:4px}.insert-marker button{font-size:9px;padding:4px 7px}}
+
+/* Page creation and site-wide header/footer settings */
+.page-create{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.page-create .hint{margin:7px 0}
+.divider-line{height:1px;background:var(--line);margin:22px 0}
+#chrome-navigation{min-height:130px;resize:vertical;line-height:1.55}
+#design .left-panel label small,.left-panel label small{font-size:10px;color:var(--muted);font-weight:500;line-height:1.45}
