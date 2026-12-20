@@ -1,1 +1,9 @@
-photos/archive-originals/** filter=lfs diff=lfs merge=lfs -text
+photos/archive-originals/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+photos/archive-originals/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+photos/archive-originals/**/*.png filter=lfs diff=lfs merge=lfs -text
+photos/archive-originals/**/*.webp filter=lfs diff=lfs merge=lfs -text
+photos/archive-originals/**/*.gif filter=lfs diff=lfs merge=lfs -text
+photos/archive-originals/**/*.avif filter=lfs diff=lfs merge=lfs -text
+photos/archive-originals/**/*.tif filter=lfs diff=lfs merge=lfs -text
+photos/archive-originals/**/*.tiff filter=lfs diff=lfs merge=lfs -text
+photos/archive-originals/**/*.bmp filter=lfs diff=lfs merge=lfs -text
