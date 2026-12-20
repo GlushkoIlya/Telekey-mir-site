@@ -46,7 +46,8 @@ jobs:
 
       - name: Track originals with Git LFS
         run: |
-          git lfs track "photos/archive-originals/**"
+          git lfs untrack "photos/archive-originals/**"
+          git lfs track "photos/archive-originals/**/*.jpg" "photos/archive-originals/**/*.jpeg" "photos/archive-originals/**/*.png" "photos/archive-originals/**/*.webp" "photos/archive-originals/**/*.gif" "photos/archive-originals/**/*.avif" "photos/archive-originals/**/*.tif" "photos/archive-originals/**/*.tiff" "photos/archive-originals/**/*.bmp"
           git add .gitattributes photos/archive-originals
           git diff --cached --check
 
@@ -65,6 +66,12 @@ jobs:
 
       - name: Verify LFS objects are tracked
         run: |
-          git lfs ls-files photos/archive-originals
+          git lfs ls-files | grep -q "photos/archive-originals/"
           test -s photos/archive-originals/MANIFEST.csv
-          echo "Archive preservation workflow completed. Verify a clean LFS checkout before deleting the source artifact."
+          if git lfs ls-files | grep -q "photos/archive-originals/MANIFEST.csv"; then
+            echo "MANIFEST.csv must remain readable text, not an LFS pointer."
+            exit 1
+          fi
+          echo "LFS image objects:"
+          git lfs ls-files | grep "photos/archive-originals/" | wc -l
+          echo "Archive inventory is readable and LFS image pointers are present."
