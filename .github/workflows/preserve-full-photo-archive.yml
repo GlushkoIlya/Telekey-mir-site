@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - archive/run-full-photo-import
+      - archive/run-full-photo-import-verification
 
 permissions:
   contents: write
