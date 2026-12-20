@@ -10,7 +10,7 @@ async function loadMediaLibrary(){
   if(response.status===404){mediaFiles=[];status.textContent='Папка пока пуста. Загруженные фотографии появятся здесь.';return}
   if(!response.ok){const err=await response.json();throw Error(err.message||'GitHub '+response.status)}
   const files=await response.json();
-  mediaFiles=Array.isArray(files)?files.filter(f=>f.type==='file'&&/\\.(jpe?g|png|gif|webp|avif|svg)$/i.test(f.name)):[];
+  mediaFiles=Array.isArray(files)?files.filter(f=>f.type==='file'&&/\.(jpe?g|png|gif|webp|avif|svg)$/i.test(f.name)):[];
   status.textContent=mediaFiles.length?'Фотографий: '+mediaFiles.length+'. Нажмите «Скопировать путь», чтобы использовать фото в редакторе.':'В папке пока нет изображений.';
   grid.innerHTML=mediaFiles.map((f,i)=>'<article class="media-card"><img loading="lazy" src="'+esc(f.download_url||'')+'" alt="'+esc(f.name)+'"><div class="media-card-info"><b title="'+esc(f.name)+'">'+esc(f.name)+'</b><code>'+esc(f.path)+'</code><div class="media-card-actions"><button type="button" class="ghost" data-copy-media="'+i+'">Скопировать путь</button><button type="button" class="danger" data-delete-media="'+i+'">Удалить</button></div></div></article>').join('');
   grid.querySelectorAll('[data-copy-media]').forEach(btn=>btn.onclick=async()=>{const f=mediaFiles[Number(btn.dataset.copyMedia)];try{await navigator.clipboard.writeText(f.path);status.textContent='Путь скопирован: '+f.path}catch(e){status.textContent='Не удалось скопировать. Путь: '+f.path}});
