@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".tif", ".tiff", ".bmp"}
-SOURCE_EXTENSIONS = {".html", ".htm", ".css", ".js", ".json", ".xml", ".md", ".csv"}
+SOURCE_EXTENSIONS = {".html", ".htm", ".css", ".js", ".json", ".xml"}
 DEST = Path("photos/archive-originals")
 MANIFEST = DEST / "MANIFEST.csv"
 
@@ -30,7 +30,7 @@ def sha256(path):
 def source_texts():
     chunks = []
     for path in Path(".").rglob("*"):
-        if not path.is_file() or ".git" in path.parts or "archive-originals" in path.parts:
+        if not path.is_file() or ".git" in path.parts or "archive-originals" in path.parts or "archive" in path.parts:
             continue
         if path.suffix.lower() in SOURCE_EXTENSIONS:
             try:
