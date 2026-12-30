@@ -33,7 +33,7 @@ const originalFrameWidth=frame.style.width, rules=[];
  frame.style.width=width+'px';
  const changes=[];
  originals.forEach((el,i)=>{
-  const cs=win.getComputedStyle(el),decl=styleProps.map(p=>{const v=cs.getPropertyValue(p);return v&&v!==base[i][p]?p+':'+v+';':''}).join('');
+  const cs=win.getComputedStyle(el),decl=styleProps.map(p=>{const v=cs.getPropertyValue(p);return v&&v!==base[i][p]?p+':'+v+' !important;':''}).join('');
   if(decl)changes.push('[data-tk-responsive-id="'+i+'"]{'+decl+'}');
  });
  if(changes.length)rules.push('@media (max-width:'+width+'px){'+changes.join('')+'}');
