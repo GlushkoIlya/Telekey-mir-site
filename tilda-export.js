@@ -52,43 +52,31 @@ $('page').addEventListener('change',loadPage);$('reload').onclick=loadPage;$('se
 $('copy').onclick=async()=>{if(!generated)return;try{await navigator.clipboard.writeText(generated);$('copy').textContent='Скопировано ✓';setTimeout(()=>$('copy').textContent='Копировать код',1800)}catch(_){$('code').focus();$('code').select();document.execCommand('copy');$('copy').textContent='Скопировано ✓'}};
 async function ensureZipLibrary(){if(window.JSZip)return;const sources=['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'];let lastError;for(const src of sources){try{await new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=src;el.onload=resolve;el.onerror=()=>{el.remove();reject(new Error('Не загрузился '+src))};document.head.append(el)});if(window.JSZip)return}catch(e){lastError=e}}throw new Error('Не удалось загрузить библиотеку ZIP с доступных CDN. '+(lastError?.message||''))}
 async function downloadFonts(){
- const button=$('download-fonts'),status=$('fonts-status');button.disabled=true;button.textContent='Загружаю шрифты…';status.textContent='Получаю два вариативных семейства: Manrope и Montserrat Alternates…';
+ const button=$('download-fonts'),status=$('fonts-status');button.disabled=true;button.textContent='Загружаю шрифты…';status.textContent='Собираю локальные файлы и CSS для импортируемых блоков…';
  try{
   await ensureZipLibrary();
   const cssUrl='https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Montserrat+Alternates:wght@500..800&display=swap';
   const response=await fetch(cssUrl);if(!response.ok)throw new Error('Google Fonts вернул HTTP '+response.status);
   const css=await response.text();
   const blocks=[...css.matchAll(/\/\*\s*([^*]+?)\s*\*\/\s*@font-face\s*\{([^}]+)\}/gs)];
-  const wanted=new Set(['cyrillic','latin']),zip=new JSZip(),folder=zip.folder('fonts'),saved=[];
+  const wanted=['cyrillic','latin'],zip=new JSZip(),folder=zip.folder('fonts'),saved=[],fontFaces=[];
   for(const family of ['Manrope','Montserrat Alternates']){
    for(const subset of wanted){
-    const block=blocks.find(m=>{const decl=m[2].match(/font-family:\s*(['"])(.*?)\\1/i);return m[1].trim().toLowerCase()===subset&&decl&&decl[2]===family});
+    const block=blocks.find(m=>{const decl=m[2].match(/font-family:\s*(['"])(.*?)\1/i);return m[1].trim().toLowerCase()===subset&&decl&&decl[2]===family});
     if(!block)throw new Error('В Google Fonts CSS не найдено начертание '+family+' / '+subset);
     const match=block[2].match(/url\((https:\/\/[^)]+\.woff2[^)]*)\)/i);if(!match)throw new Error('Не найдена WOFF2-ссылка: '+family+' / '+subset);
     const fileResponse=await fetch(match[1]);if(!fileResponse.ok)throw new Error('Не удалось скачать '+family+' / '+subset+': HTTP '+fileResponse.status);
     const blob=await fileResponse.blob();if(!blob.size)throw new Error('Получен пустой файл: '+family+' / '+subset);
     const file=(family==='Manrope'?'Manrope':'Montserrat-Alternates')+'-'+(subset==='cyrillic'?'Cyrillic':'Latin')+'.woff2';
     folder.file(file,blob);saved.push({family,subset,file,size:blob.size});
+    fontFaces.push('@font-face {'+block[2].replace(match[1],'fonts/'+file)+'}');
    }
   }
-  const fontFaces=[];
-  for(const family of ['Manrope','Montserrat Alternates']){
-   for(const subset of wanted){
-    const block=blocks.find(m=>{const decl=m[2].match(/font-family:\s*(['"])(.*?)\\1/i);return m[1].trim().toLowerCase()===subset&&decl&&decl[2]===family});
-    if(!block)throw new Error('В Google Fonts CSS не найдено начертание '+family+' / '+subset);
-    const match=block[2].match(/url\\((https:\\/\\/[^)]+\\.woff2[^)]*)\\)/i);if(!match)throw new Error('Не найдена WOFF2-ссылка: '+family+' / '+subset);
-    const fileResponse=await fetch(match[1]);if(!fileResponse.ok)throw new Error('Не удалось скачать '+family+' / '+subset+': HTTP '+fileResponse.status);
-    const blob=await fileResponse.blob();if(!blob.size)throw new Error('Получен пустой файл: '+family+' / '+subset);
-    const file=(family==='Manrope'?'Manrope':'Montserrat-Alternates')+'-'+(subset==='cyrillic'?'Cyrillic':'Latin')+'.woff2';
-    folder.file(file,blob);saved.push({family,subset,file,size:blob.size});
-    fontFaces.push(block[2].replace(match[1],'fonts/'+file));
-   }
-  }
-  zip.file('fonts.css',fontFaces.map(css=> '@font-face {'+css+'}').join('\\n\\n'));
-  zip.file('README.txt','ЛОКАЛЬНЫЙ КОМПЛЕКТ ШРИФТОВ ДЛЯ БЛОКОВ TELEKEY\\n\\nАрхив не меняет глобальные шрифты Tilda. Внутри fonts/ — четыре WOFF2-файла, fonts.css — правила @font-face с относительными путями.\\n\\nИспользуйте комплект вместе с импортируемым блоком: поместите папку fonts/ рядом с index.html и добавьте содержимое fonts.css в style этого блока. В штатном ZIP конкретного блока эти файлы и правила уже добавляются автоматически, если блок использует соответствующие семейства. Не вставляйте код в настройки сайта или глобальный HEAD.\\n\\nManrope 200–800; Montserrat Alternates 500–800. Лицензия: SIL Open Font License 1.1.\\n');
-  const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='telekey-site-fonts.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
-  const size=saved.reduce((n,x)=>n+x.size,0);status.textContent='Готово: 2 семейства, 4 WOFF2-файла, '+Math.round(size/1024)+' КБ. Для установки всего сайта используй TILDA-HEAD-CODE.txt.';
- }catch(e){status.textContent='Не удалось собрать архив шрифтов: '+e.message;console.error('[Tilda fonts]',e)}finally{button.disabled=false;button.textContent='Скачать все шрифты сайта';}
+  zip.file('fonts.css',fontFaces.join('\n\n'));
+  zip.file('README.txt','ЛОКАЛЬНЫЙ КОМПЛЕКТ ШРИФТОВ ДЛЯ БЛОКОВ TELEKEY\n\nАрхив не меняет глобальные шрифты Tilda. Внутри fonts/ — четыре WOFF2-файла, fonts.css — правила @font-face с относительными путями.\n\nИспользуйте комплект вместе с импортируемым блоком: поместите папку fonts/ рядом с index.html и добавьте содержимое fonts.css в style этого блока. В штатном ZIP конкретного блока эти файлы и правила уже добавляются автоматически, если блок использует соответствующие семейства. Не вставляйте код в настройки сайта или глобальный HEAD.\n\nManrope 200–800; Montserrat Alternates 500–800. Лицензия: SIL Open Font License 1.1.\n');
+  const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='telekey-block-fonts.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+  const size=saved.reduce((n,x)=>n+x.size,0);status.textContent='Готово: 2 семейства, 4 WOFF2-файла и fonts.css ('+Math.round(size/1024)+' КБ). Комплект предназначен для отдельных импортируемых блоков; глобальные настройки Tilda не затрагиваются.';
+ }catch(e){status.textContent='Не удалось собрать локальный комплект шрифтов: '+e.message;console.error('[Tilda fonts]',e)}finally{button.disabled=false;button.textContent='Скачать все шрифты сайта';}
 }
 function safeName(value,fallback){const name=(value||fallback).split('/').pop().split('?')[0].replace(/[^\p{L}\p{N}._-]+/gu,'_').replace(/^_+|_+$/g,'');return name||fallback}
 function exportBaseName(){const page=$('page').value.split('/').pop().replace(/\.html?$/i,'');const index=entries.indexOf(selected);const block=labelFor(selected,index).replace(/^\d+\.\s*/,'');return 'telekey-'+safeName(page,'page')+'-'+safeName(block,'block').slice(0,64)}
