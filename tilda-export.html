@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#583786"><title>Экспорт блоков в Tilda — Телекей КЭМП</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat+Alternates:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="tilda-export.css"></head>
+<body>
+<header class="top"><a href="admin.html">← Панель управления</a><strong>✳ ТЕЛЕКЕЙ <small>STUDIO</small></strong><span>ЭКСПОРТ В TILDA</span></header>
+<main class="layout">
+<section class="work">
+<div class="intro"><span class="eyebrow">ПЕРЕНОС САЙТА</span><h1>Экспорт блока в Tilda</h1><p>Выберите страницу, затем нажмите на секцию в предпросмотре. Можно также выбрать секцию из списка.</p></div>
+<div class="toolbar"><label>Страница<select id="page"><option value="index.html">Главная</option><option value="about.html">О нас</option><option value="places.html">Площадки</option><option value="offers.html">Смены</option><option value="team.html">Команда</option><option value="gallery.html">Медиа</option><option value="projects.html">Проекты</option><option value="parents.html">Родителям</option><option value="faq.html">FAQ</option><option value="contacts.html">Контакты</option></select></label><label>Блок на странице<select id="section" disabled><option>Сначала загрузите страницу</option></select></label><button id="reload" class="secondary">Обновить страницу</button></div>
+<div class="preview-head"><strong>Предпросмотр сайта</strong><span id="preview-status">Загрузка…</span></div>
+<div class="frame-wrap"><iframe id="site-frame" title="Предпросмотр страницы" src="about:blank"></iframe></div>
+<div class="selected"><div><span class="eyebrow">ВЫБРАННЫЙ БЛОК</span><h2 id="selected-title">Ничего не выбрано</h2><p id="selected-meta">Нажмите на секцию в окне предпросмотра.</p></div><button id="export" class="primary" disabled>Сформировать код ↓</button></div>
+</section>
+<aside class="side">
+<div class="side-card"><span class="eyebrow">ГОТОВЫЙ КОД</span><h2>Способ вставки</h2><div class="mode"><label><input type="radio" name="mode" value="zero" checked> <span><b>Zero Block</b><small>Импорт HTML в редактируемые элементы</small></span></label><label><input type="radio" name="mode" value="t123"> <span><b>T123 / HTML</b><small>Вставка кода как готового блока</small></span></label></div><div class="code-head"><span id="code-label">HTML для Zero Block</span><button id="copy" class="secondary" disabled>Копировать код</button></div><textarea id="code" spellcheck="false" placeholder="Сначала выберите блок и нажмите «Сформировать код»." readonly></textarea><p id="code-status" class="hint">Код появится здесь. Изображения будут использовать исходные URL сайта.</p></div>
+<div class="side-card guide"><span class="eyebrow">ИНСТРУКЦИЯ</span><h2 id="guide-title">Как вставить в Zero Block</h2><ol id="guide-list"><li>Откройте нужную страницу в редакторе Tilda.</li><li>Добавьте блок Zero Block.</li><li>Откройте его и нажмите меню с тремя точками → Import from HTML.</li><li>Вставьте скопированный код, нажмите Prepare to Import, проверьте настройки и нажмите Import.</li><li>Проверьте адаптацию на мобильных устройствах и опубликуйте страницу.</li></ol><p class="warning">Важно: импорт Zero Block не переносит JavaScript, сложные интерактивные сценарии и адаптивные правила исходного сайта. Снимок стилей формируется для текущей ширины предпросмотра. После импорта проверьте мобильную версию.</p></div>
+</aside>
+</main>
+<script src="tilda-export.js"></script>
+</body></html>
