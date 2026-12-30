@@ -62,7 +62,7 @@ async function downloadFonts(){
   const wanted=new Set(['cyrillic','latin']),zip=new JSZip(),folder=zip.folder('fonts'),saved=[];
   for(const family of ['Manrope','Montserrat Alternates']){
    for(const subset of wanted){
-    const block=blocks.find(m=>{const decl=m[2].match(/font-family:\\s*(['"])(.*?)\\1/i);return m[1].trim().toLowerCase()===subset&&decl&&decl[2]===family});
+    const block=blocks.find(m=>{const decl=m[2].match(/font-family:\s*(['"])(.*?)\\1/i);return m[1].trim().toLowerCase()===subset&&decl&&decl[2]===family});
     if(!block)throw new Error('В Google Fonts CSS не найдено начертание '+family+' / '+subset);
     const match=block[2].match(/url\((https:\/\/[^)]+\.woff2[^)]*)\)/i);if(!match)throw new Error('Не найдена WOFF2-ссылка: '+family+' / '+subset);
     const fileResponse=await fetch(match[1]);if(!fileResponse.ok)throw new Error('Не удалось скачать '+family+' / '+subset+': HTTP '+fileResponse.status);
@@ -71,9 +71,21 @@ async function downloadFonts(){
     folder.file(file,blob);saved.push({family,subset,file,size:blob.size});
    }
   }
-  const link='<link rel="preconnect" href="https://fonts.googleapis.com">\\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\\n<link href="'+cssUrl+'" rel="stylesheet">';
-  zip.file('TILDA-HEAD-CODE.txt','ВСТАВЬТЕ ЭТОТ КОД ДЛЯ ПОДКЛЮЧЕНИЯ ШРИФТОВ НА ВСЁМ САЙТЕ\\n\\n'+link+'\\n\\nПуть: Настройки сайта → Вставка кода → HTML-код для вставки внутрь HEAD. Сохраните. Затем откройте Настройки сайта → Шрифты → Расширенные настройки → Google Fonts и назначьте Manrope для основного текста, Montserrat Alternates для заголовков. Сохраните и переопубликуйте все страницы. HEAD-код подключает вариативные Manrope (200–800) и Montserrat Alternates (500–800) напрямую из Google Fonts; вкладка Google Fonts задаёт их как глобальные гарнитуры сайта. Файлы WOFF2 в папке fonts/ — резервные копии, отдельно загружать их не требуется.\\n');
-  zip.file('README.txt','ШРИФТЫ САЙТА TELEKEY\\n\\nВ архиве ровно четыре WOFF2-файла: по одному вариативному файлу на семейство и языковой набор (кириллица и базовая латиница). Это не отдельные файлы для каждого веса: диапазон толщины хранится внутри variable font.\\n\\nБЫСТРОЕ ПОДКЛЮЧЕНИЕ НА ВСЁМ САЙТЕ: откройте TILDA-HEAD-CODE.txt, скопируйте код и вставьте его в Настройки сайта → Вставка кода → HTML-код для вставки внутрь HEAD. Сохраните и переопубликуйте все страницы. Никакие четыре WOFF2-файла отдельно загружать в этом варианте не нужно.\\n\\nВариант для собственного хостинга: файлы из fonts/ можно разместить на своём хранилище и прописать их URL через @font-face. Не загружайте эти четыре поднабора в Tilda как четыре разные гарнитуры.\\n\\nЛицензия обоих семейств: SIL Open Font License 1.1.\\n');
+  const fontFaces=[];
+  for(const family of ['Manrope','Montserrat Alternates']){
+   for(const subset of wanted){
+    const block=blocks.find(m=>{const decl=m[2].match(/font-family:\s*(['"])(.*?)\\1/i);return m[1].trim().toLowerCase()===subset&&decl&&decl[2]===family});
+    if(!block)throw new Error('В Google Fonts CSS не найдено начертание '+family+' / '+subset);
+    const match=block[2].match(/url\\((https:\\/\\/[^)]+\\.woff2[^)]*)\\)/i);if(!match)throw new Error('Не найдена WOFF2-ссылка: '+family+' / '+subset);
+    const fileResponse=await fetch(match[1]);if(!fileResponse.ok)throw new Error('Не удалось скачать '+family+' / '+subset+': HTTP '+fileResponse.status);
+    const blob=await fileResponse.blob();if(!blob.size)throw new Error('Получен пустой файл: '+family+' / '+subset);
+    const file=(family==='Manrope'?'Manrope':'Montserrat-Alternates')+'-'+(subset==='cyrillic'?'Cyrillic':'Latin')+'.woff2';
+    folder.file(file,blob);saved.push({family,subset,file,size:blob.size});
+    fontFaces.push(block[2].replace(match[1],'fonts/'+file));
+   }
+  }
+  zip.file('fonts.css',fontFaces.map(css=> '@font-face {'+css+'}').join('\\n\\n'));
+  zip.file('README.txt','ЛОКАЛЬНЫЙ КОМПЛЕКТ ШРИФТОВ ДЛЯ БЛОКОВ TELEKEY\\n\\nАрхив не меняет глобальные шрифты Tilda. Внутри fonts/ — четыре WOFF2-файла, fonts.css — правила @font-face с относительными путями.\\n\\nИспользуйте комплект вместе с импортируемым блоком: поместите папку fonts/ рядом с index.html и добавьте содержимое fonts.css в style этого блока. В штатном ZIP конкретного блока эти файлы и правила уже добавляются автоматически, если блок использует соответствующие семейства. Не вставляйте код в настройки сайта или глобальный HEAD.\\n\\nManrope 200–800; Montserrat Alternates 500–800. Лицензия: SIL Open Font License 1.1.\\n');
   const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='telekey-site-fonts.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
   const size=saved.reduce((n,x)=>n+x.size,0);status.textContent='Готово: 2 семейства, 4 WOFF2-файла, '+Math.round(size/1024)+' КБ. Для установки всего сайта используй TILDA-HEAD-CODE.txt.';
  }catch(e){status.textContent='Не удалось собрать архив шрифтов: '+e.message;console.error('[Tilda fonts]',e)}finally{button.disabled=false;button.textContent='Скачать все шрифты сайта';}
