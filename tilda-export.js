@@ -13,11 +13,11 @@ doc.addEventListener('click',e=>{const el=topNode(e.target);if(!el)return;e.prev
 function topNode(target){let node=target;while(node&&node.parentElement&&node.parentElement!==frame.contentDocument.body&&node.parentElement!== (frame.contentDocument.querySelector('main')||frame.contentDocument.body))node=node.parentElement;const main=frame.contentDocument.querySelector('main')||frame.contentDocument.body;if(node&&node.parentElement===main)return node;return entries.find(el=>el===target||el.contains(target))||null}
 function choose(i){if(i<0||!entries[i])return;selected=entries[i];$('section').value=String(i);entries.forEach(el=>el.removeAttribute('data-tilda-export-selected'));selected.setAttribute('data-tilda-export-selected','1');$('selected-title').textContent=labelFor(selected,i).replace(/^\d+\.\s*/,'');$('selected-meta').textContent=selected.tagName.toLowerCase()+' · '+(selected.className&&typeof selected.className==='string'?selected.className:'секция')+' · '+Math.round(selected.getBoundingClientRect().width)+' px по ширине';$('export').disabled=false}
 function cleanClone(root){const clone=root.cloneNode(true);const originals=[root,...root.querySelectorAll('*')],copies=[clone,...clone.querySelectorAll('*')];originals.forEach((el,i)=>{const cp=copies[i];if(!cp)return;if(['SCRIPT','STYLE','NOSCRIPT'].includes(el.tagName)||(el.tagName==='LINK'&&el.rel==='stylesheet')){cp.remove();return}[...cp.attributes].forEach(a=>{if(/^on/i.test(a.name)||a.name.startsWith('data-tilda-export'))cp.removeAttribute(a.name)});if(el.hasAttribute('src')){try{cp.setAttribute('src',new URL(el.getAttribute('src'),frame.contentWindow.location.href).href)}catch(_){}}if(el.hasAttribute('href')){try{const href=el.getAttribute('href');if(href&&!href.startsWith('#'))cp.setAttribute('href',new URL(href,frame.contentWindow.location.href).href)}catch(_){}}cp.removeAttribute('srcset');const cs=frame.contentWindow.getComputedStyle(el);const decl=styleProps.map(p=>{const v=cs.getPropertyValue(p);return v?p+':'+v+';':''}).join('');if(decl)cp.setAttribute('style',(cp.getAttribute('style')||'')+';'+decl)});return clone}
-function exportMarkup(){if(!selected)return;
-const doc=frame.contentDocument,win=frame.contentWindow,root=selected;
-const originalFrameWidth=frame.style.width;
+function exportMarkup(){if(!selected)return '';
+const win=frame.contentWindow,root=selected,originalFrameWidth=frame.style.width;
 frame.style.width='1440px';
-const originals=[root,...root.querySelectorAll('*')],base=originals.map(el=>{const cs=win.getComputedStyle(el);return Object.fromEntries(styleProps.map(p=>[p,cs.getPropertyValue(p)]))});
+const originals=[root,...root.querySelectorAll('*')];
+const base=originals.map(el=>{const cs=win.getComputedStyle(el);return Object.fromEntries(styleProps.map(p=>[p,cs.getPropertyValue(p)]))});
 originals.forEach((el,i)=>el.setAttribute('data-tk-responsive-id',String(i)));
 const clone=cleanClone(root),fontFamilies=new Set();
 originals.forEach(el=>{const f=win.getComputedStyle(el).fontFamily;if(f)fontFamilies.add(f)});
@@ -27,15 +27,15 @@ if([...fontFamilies].some(f=>/Montserrat Alternates/i.test(f)))imports.push('htt
 const fonts=imports.length?'<style>'+imports.map(u=>'@import url("'+u+'");').join('')+'</style>':'';
 const wrapper=document.createElement('div');
 wrapper.className='telekey-zero-import';
-const parentStyle=win.getComputedStyle(root.parentElement);
-wrapper.setAttribute('style',styleProps.map(p=>{const v=parentStyle.getPropertyValue(p);return v?p+':'+v+';':''}).join(''));
+wrapper.setAttribute('style','width:100%;max-width:100%;box-sizing:border-box;');
 wrapper.append(clone);
 const rules=[];
 [1200,980,640,480,360].forEach(width=>{
  frame.style.width=width+'px';
  const changes=[];
  originals.forEach((el,i)=>{
-  const cs=win.getComputedStyle(el),decl=styleProps.map(p=>{const v=cs.getPropertyValue(p);return v&&v!==base[i][p]?p+':'+v+' !important;':''}).join('');
+  const cs=win.getComputedStyle(el);
+  const decl=styleProps.map(p=>{const v=cs.getPropertyValue(p);return v&&v!==base[i][p]?p+':'+v+' !important;':''}).join('');
   if(decl)changes.push('[data-tk-responsive-id="'+i+'"]{'+decl+'}');
  });
  if(changes.length)rules.push('@media (max-width:'+width+'px){'+changes.join('')+'}');
@@ -43,25 +43,13 @@ const rules=[];
 frame.style.width=originalFrameWidth;
 originals.forEach(el=>el.removeAttribute('data-tk-responsive-id'));
 const responsive=rules.length?'<style>'+rules.join('\n')+'</style>':'';
-generated=fonts+'\\n'+wrapper.outerHTML+'\\n'+responsive;
-const galleryRuntime = `<script>
-(()=>{const roots=[...document.querySelectorAll('.telekey-tilda-block,.telekey-zero-import')];if(!roots.length)return;const imgs=roots.flatMap(root=>[...root.querySelectorAll('.gallery-mosaic img,.photo-story-grid img,.offer-photo-strip img,.team-photo-row img,.team-department-media img,.taininskaya-photo-grid img')]);if(!imgs.length)return;const box=document.createElement('div');box.className='tk-export-lightbox';box.innerHTML='<button type="button" aria-label="Закрыть" class="tk-lb-close">×</button><button type="button" aria-label="Предыдущее фото" class="tk-lb-prev">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" aria-label="Следующее фото" class="tk-lb-next">›</button><span class="tk-lb-count"></span>';document.body.append(box);const big=box.querySelector('img'),cap=box.querySelector('figcaption'),count=box.querySelector('.tk-lb-count');let at=0,focus=null,touch=0;const show=n=>{at=(n+imgs.length)%imgs.length;const im=imgs[at];big.src=im.currentSrc||im.src;big.alt=im.alt||'';cap.textContent=im.alt||'';count.textContent=(at+1)+' / '+imgs.length;box.classList.add('is-open');document.body.style.overflow='hidden';};const close=()=>{box.classList.remove('is-open');document.body.style.overflow='';big.removeAttribute('src');if(focus)focus.focus()};imgs.forEach((im,i)=>{im.style.cursor='zoom-in';im.tabIndex=0;im.setAttribute('role','button');im.addEventListener('click',()=>{focus=im;show(i)});im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focus=im;show(i)}})});box.querySelector('.tk-lb-close').onclick=close;box.querySelector('.tk-lb-prev').onclick=()=>show(at-1);box.querySelector('.tk-lb-next').onclick=()=>show(at+1);box.addEventListener('click',e=>{if(e.target===box)close()});document.addEventListener('keydown',e=>{if(!box.classList.contains('is-open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});box.addEventListener('touchstart',e=>touch=e.changedTouches[0].screenX,{passive:true});box.addEventListener('touchend',e=>{const d=e.changedTouches[0].screenX-touch;if(Math.abs(d)>45)show(at+(d<0?1:-1))},{passive:true});})();
-</script><style>
-.tk-export-lightbox{position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;gap:12px;padding:60px 72px;background:rgba(18,12,27,.96);color:#fff}
-.tk-export-lightbox.is-open{display:flex}
-.tk-export-lightbox figure{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;margin:0}
-.tk-export-lightbox figure img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;border-radius:10px}
-.tk-export-lightbox figcaption{max-width:80vw;color:#fff;font:500 13px/1.4 Manrope,sans-serif;text-align:center}
-.tk-export-lightbox button{position:absolute;z-index:2;display:grid;place-items:center;width:46px;height:46px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff1c;color:#fff;font:32px/1 Arial;cursor:pointer}
-.tk-export-lightbox .tk-lb-close{top:16px;right:18px}.tk-export-lightbox .tk-lb-prev{left:16px}.tk-export-lightbox .tk-lb-next{right:16px}
-.tk-export-lightbox .tk-lb-count{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#ffffffbd;font:600 12px Manrope,sans-serif}
-@media(max-width:600px){.tk-export-lightbox{padding:58px 8px}.tk-export-lightbox figure img{max-height:calc(100vh - 145px)}.tk-export-lightbox button{width:40px;height:40px;font-size:28px}.tk-export-lightbox .tk-lb-prev{left:7px}.tk-export-lightbox .tk-lb-next{right:7px}}
-</style>`;
-generated+=galleryRuntime; */\n}
-
-function guide(){const list=$('guide-list');list.innerHTML='';const steps=['Откройте нужную страницу в редакторе Tilda и добавьте Zero Block.','Откройте Zero Block → меню с тремя точками → «Импорт из HTML».','Скачайте готовый HTML-файл кнопкой «Скачать HTML» или скопируйте весь код и вставьте в окно импорта. CSS уже встроен в HTML — отдельные файлы не нужны.','Нажмите «Подготовить к импорту». В настройках выберите брейкпоинты из файла (или добавьте 1200, 980, 640, 480 и 360 px), затем импортируйте как артборд.','Переключите каждый брейкпоинт в окне импорта и проверьте макет. После импорта проверьте опубликованную страницу на реальных телефонах, планшетах и компьютерах.'];steps.forEach(t=>{const li=document.createElement('li');li.textContent=t;list.append(li)});$('guide-title').textContent='Как импортировать в Zero Block';$('code-label').textContent='HTML + встроенный CSS для Zero Block'}
-function splitGenerated(source){const scripts=[...source.matchAll(/<script>([\s\S]*?)<\/script>/gi)];const styles=[...source.matchAll(/<style>([\s\S]*?)<\/style>/gi)];const html=source.replace(/<script>[\s\S]*?<\/script>/gi,'').replace(/<style>[\s\S]*?<\/style>/gi,'').trim();return {html,css:styles.map(x=>x[1].trim()).filter(Boolean).join('\n\n'),js:scripts.map(x=>x[1].trim()).filter(Boolean).join('\n\n')}}
-function build(){if(!selected)return;generated=exportMarkup();parts=splitGenerated(generated);$('code').value=generated;$('copy').disabled=false;$('code-html').value=parts.html;$('code-css').value=parts.css;$('code-js').value=parts.js;const mode=document.querySelector('input[name="mode"]:checked').value;$('single-code').hidden=mode==='t123';$('split-code').hidden=mode!=='t123';$('code-status').textContent='Готово: '+generated.length.toLocaleString('ru-RU')+' символов всего. Для T123 код разделён на HTML ('+parts.html.length+'), CSS ('+parts.css.length+') и JavaScript ('+parts.js.length+' символов).';guide()}
-$('page').addEventListener('change',loadPage);$('reload').onclick=loadPage;$('section').addEventListener('change',()=>choose(Number($('section').value)));$('export').onclick=build;$('copy').onclick=async()=>{if(!generated)return;try{await navigator.clipboard.writeText(generated);$('copy').textContent='Скопировано ✓';setTimeout(()=>$('copy').textContent='Копировать код',1800)}catch(_){$('code').focus();$('code').select();document.execCommand('copy');$('copy').textContent='Скопировано ✓'}};$('download').onclick=()=>{if(!generated)return;const blob=new Blob([generated],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='telekey-zero-block.html';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)};frame.addEventListener('load',()=>{try{collect()}catch(e){$('preview-status').textContent='Не удалось прочитать страницу: '+e.message}});
+return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+fonts+'</head><body>'+wrapper.outerHTML+responsive+'</body></html>';
+}
+function guide(){const list=$('guide-list');list.innerHTML='';const steps=['Добавьте на страницу Tilda блок Zero Block.','Откройте Zero Block → меню с тремя точками → «Импорт из HTML».','Нажмите «Скачать HTML» и загрузите файл либо скопируйте весь документ и вставьте его в окно импорта. Стили уже встроены внутрь файла.','Нажмите «Подготовить к импорту». В настройках импорта используйте брейкпоинты из файла или добавьте контрольные ширины 1200, 980, 640, 480 и 360 px.','Выберите импорт как артборд, включите «Уменьшить вложенность групп» и импортируйте. Просмотрите каждый брейкпоинт, затем проверьте опубликованную страницу на реальных устройствах.'];steps.forEach(t=>{const li=document.createElement('li');li.textContent=t;list.append(li)});$('guide-title').textContent='Как импортировать в Zero Block';$('code-label').textContent='HTML + встроенный CSS для Zero Block'}
+function build(){if(!selected)return;generated=exportMarkup();$('code').value=generated;$('copy').disabled=false;$('download').disabled=false;$('code-status').textContent='Готово: '+generated.length.toLocaleString('ru-RU')+' символов. Адаптивные состояния сформированы для 1200, 980, 640, 480 и 360 px.';guide()}
+$('page').addEventListener('change',loadPage);$('reload').onclick=loadPage;$('section').addEventListener('change',()=>choose(Number($('section').value)));$('export').onclick=build;
+$('copy').onclick=async()=>{if(!generated)return;try{await navigator.clipboard.writeText(generated);$('copy').textContent='Скопировано ✓';setTimeout(()=>$('copy').textContent='Копировать код',1800)}catch(_){$('code').focus();$('code').select();document.execCommand('copy');$('copy').textContent='Скопировано ✓'}};
+$('download').onclick=()=>{if(!generated)return;const blob=new Blob([generated],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='telekey-zero-block.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+frame.addEventListener('load',()=>{try{collect()}catch(e){$('preview-status').textContent='Не удалось прочитать страницу: '+e.message}});
 if(auth())loadPage();
 })();
