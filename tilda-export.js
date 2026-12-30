@@ -62,7 +62,7 @@ async function downloadFonts(){
   const wanted=new Set(['cyrillic','latin']),zip=new JSZip(),folder=zip.folder('fonts'),saved=[];
   for(const family of ['Manrope','Montserrat Alternates']){
    for(const subset of wanted){
-    const block=blocks.find(m=>m[1].trim().toLowerCase()===subset&&new RegExp("font-family:\\s*['\\\"]"+family.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\function safeName(value,fallback)')+"['\\\"]",'i').test(m[2]));
+    const block=blocks.find(m=>{const decl=m[2].match(/font-family:\\s*(['"])(.*?)\\1/i);return m[1].trim().toLowerCase()===subset&&decl&&decl[2]===family});
     if(!block)throw new Error('В Google Fonts CSS не найдено начертание '+family+' / '+subset);
     const match=block[2].match(/url\((https:\/\/[^)]+\.woff2[^)]*)\)/i);if(!match)throw new Error('Не найдена WOFF2-ссылка: '+family+' / '+subset);
     const fileResponse=await fetch(match[1]);if(!fileResponse.ok)throw new Error('Не удалось скачать '+family+' / '+subset+': HTTP '+fileResponse.status);
