@@ -18,8 +18,9 @@ const win=frame.contentWindow,root=selected,originalFrameWidth=frame.style.width
 frame.style.width='1440px';
 const originals=[root,...root.querySelectorAll('*')];
 const base=originals.map(el=>{const cs=win.getComputedStyle(el);return Object.fromEntries(styleProps.map(p=>[p,cs.getPropertyValue(p)]))});
-originals.forEach((el,i)=>el.setAttribute('data-tk-responsive-id',String(i)));
-const clone=cleanClone(root),fontFamilies=new Set();
+const clone=cleanClone(root),clonedNodes=[clone,...clone.querySelectorAll('*')];
+clonedNodes.forEach((el,i)=>el.classList.add('tk-responsive-'+i));
+const fontFamilies=new Set();
 originals.forEach(el=>{const f=win.getComputedStyle(el).fontFamily;if(f)fontFamilies.add(f)});
 const imports=[];
 if([...fontFamilies].some(f=>/Manrope/i.test(f)))imports.push('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -36,12 +37,12 @@ const rules=[];
  originals.forEach((el,i)=>{
   const cs=win.getComputedStyle(el);
   const decl=styleProps.map(p=>{const v=cs.getPropertyValue(p);return v&&v!==base[i][p]?p+':'+v+' !important;':''}).join('');
-  if(decl)changes.push('[data-tk-responsive-id="'+i+'"]{'+decl+'}');
+  if(decl)changes.push('.tk-responsive-'+i+'{'+decl+'}');
  });
  if(changes.length)rules.push('@media (max-width:'+width+'px){'+changes.join('')+'}');
 });
 frame.style.width=originalFrameWidth;
-originals.forEach(el=>el.removeAttribute('data-tk-responsive-id'));
+
 const responsive=rules.length?'<style>'+rules.join('\n')+'</style>':'';
 return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+fonts+'</head><body>'+wrapper.outerHTML+responsive+'</body></html>';
 }
